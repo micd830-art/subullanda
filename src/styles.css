@@ -480,3 +480,10 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 .chat-panel{background:rgba(251,247,238,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 8px 24px rgba(40,28,15,.18)}
 .chat-head,.chat-form{background:transparent}
 .chat-form input{background:rgba(255,253,248,.85)}
+.ret-chip{display:inline-flex;align-items:center;gap:2px;padding:3px 7px 3px 3px!important;border-radius:14px;font-size:13px;font-weight:700;background:var(--card)}
+.ret-chip img{width:20px;height:20px}
+.ret-chip span{margin-left:3px;font-size:11px;color:var(--muted)}
+.personal .own-token,.personal .resource-button{min-height:40px}
+.self-actions{flex-wrap:wrap;row-gap:5px}
+.self-actions button,.return-hint{white-space:nowrap}
+@media(max-width:700px){.ret-chip{padding:2px 6px 2px 2px!important;font-size:12px}.ret-chip img{width:17px;height:17px}}
