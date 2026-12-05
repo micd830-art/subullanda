@@ -1,0 +1,84 @@
+{
+ "version": "6.0",
+ "date": "2026-12-05",
+ "unit_tests": {
+  "command": "npm test",
+  "tests": 41,
+  "pass": 41,
+  "fail": 0,
+  "leak_seat_views_checked": 26537
+ },
+ "assets": [
+  "PASS: 90 cards and 10 nobles matched engine values; all 115 master image paths, 215 web images and 3 UI images exist."
+ ],
+ "solo_v6": [
+  "PASS all v6 solo checks"
+ ],
+ "online_v6": [
+  "PASS all online checks"
+ ],
+ "room_smoke": [
+  "ALL OK"
+ ],
+ "interaction_v5": [
+  "PASS all tap, drag-and-drop and keyboard checks"
+ ],
+ "responsive_v5": [
+  "PASS 30 screen checks across 6 viewport sizes; real WebP assets, preserved aspect ratios, no horizontal overflow, reserved cards and detail dialogs."
+ ],
+ "flow_check": "pass",
+ "legacy_smoke": [
+  "desktop passed: layout, drag, token take, reservation, privacy",
+  "mobile passed: layout, drag, token take, reservation, privacy"
+ ],
+ "legacy_solo": [
+  "desktop: solo setup, mixed levels, AI turn cycle, reserve, mock-storage save/reinitialize/resume passed",
+  "mobile: solo setup, mixed levels, AI turn cycle, reserve, mock-storage save/reinitialize/resume passed"
+ ],
+ "legacy_integration": "not run: tests/integration.py still embeds v4 asset paths (assets/cards) and fails on the v5 image layout before this release",
+ "ai_ladder": {
+  "method": "same seeds, seats alternate; ties split",
+  "2p": {
+   "normal_vs_easy": 0.895,
+   "hard_vs_normal": 0.678,
+   "expert_vs_hard": 0.61
+  },
+  "4p_one_vs_three": {
+   "hard_among_normal": 0.475,
+   "expert_among_hard": 0.307,
+   "equal_strength": 0.25
+  },
+  "v5.7_hard_among_normal_4p": 0.248,
+  "desktop_ms_per_move_median": {
+   "hard_2p": 10,
+   "hard_4p": 23,
+   "expert_2p": 29,
+   "expert_4p": 79
+  },
+  "phone_4x_cpu": {
+   "ai_moves": 12,
+   "seconds": 12.3,
+   "worst_long_task_ms": 148
+  },
+  "server_slice_moves": 12,
+  "server_slice_ms_p50": "2.6-3.2 (16-move slice, desktop node)"
+ },
+ "layout": {
+  "tablet_portrait_768x1024_card_px": [
+   112,
+   149
+  ],
+  "before": [
+   75,
+   100
+  ],
+  "820x1180": [
+   129,
+   172
+  ],
+  "1024x1366": [
+   165,
+   220
+  ]
+ }
+}

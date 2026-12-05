@@ -1,0 +1,32 @@
+{"games":12,"easy":1,"normal":11,"draws":0,"commands":719,"maxMs":6}
+{"games":12,"normal":5,"hard":7,"draws":0,"commands":769,"maxMs":4}
+{"games":12,"hard":3,"expert":9,"draws":0,"commands":741,"maxMs":49}
+{
+  "total": 2229,
+  "results": {
+    "easy vs normal": {
+      "games": 12,
+      "easy": 1,
+      "normal": 11,
+      "draws": 0,
+      "commands": 719,
+      "maxMs": 6
+    },
+    "normal vs hard": {
+      "games": 12,
+      "normal": 5,
+      "hard": 7,
+      "draws": 0,
+      "commands": 769,
+      "maxMs": 4
+    },
+    "hard vs expert": {
+      "games": 12,
+      "hard": 3,
+      "expert": 9,
+      "draws": 0,
+      "commands": 741,
+      "maxMs": 49
+    }
+  }
+}

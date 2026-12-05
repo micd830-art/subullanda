@@ -1,0 +1,40 @@
+# v5.7 engine/AI tests, 2026-12-05 18:44 KST
+ok 1 - AI actions valid and input immutable
+ok 2 - hidden card identity and deck order do not influence decisions
+ok 3 - AI completes all game sizes
+ok 4 - mandatory multiple-noble choice is handled by every difficulty
+ok 5 - AI self-play that used to loop forever on passes now finishes (2p seed 5030)
+ok 6 - AI keeps playing to the end after the human seat resigns
+ok 7 - 90 cards and 10 unique nobles; balanced per level and color
+ok 8 - setup 2 players
+ok 9 - setup 3 players
+ok 10 - setup 4 players
+ok 11 - different colors, double threshold, no gold or duplicate colors
+ok 12 - only two or one available colors
+ok 13 - token return is mandatory and allows newly drawn gems and gold
+ok 14 - reservation replacement and blind privacy, even without gold
+ok 15 - reserve cap and opponents cannot buy reserved cards
+ok 16 - purchase discounts, optional gold, exact payment and no mutation
+ok 17 - free purchase from own reservation does not affect market
+ok 18 - empty deck produces null market slot and cannot reserve deck
+ok 19 - noble choice after any action: mandatory, max one per turn
+ok 20 - noble uses cards only, not tokens
+ok 21 - final round respects nonzero first seat and later player may win
+ok 22 - tie breaker: fewest purchased cards, then shared win
+ok 23 - invalid actor, stale version, malformed commands, pass rejection
+ok 24 - JSON restore and deterministic seeded setup
+ok 25 - 90 complete simulated games with invariants after every command
+ok 26 - stalemate: when no seat can act, the round is completed and scored
+ok 27 - a single stuck seat passing does not end the game
+ok 28 - resign: any seat may resign; tokens return, reservations go to deck bottoms, turns skip the spectator
+ok 29 - resign by the active seat cancels its pending return and passes the turn
+ok 30 - two players: resigning ends the game at once and the other seat wins regardless of score
+ok 31 - three players: last remaining seat wins; earlier resigner ranks lower
+ok 32 - first seat resigning keeps round counting and the final round intact
+ok 33 - returned reservation refills an empty market slot when its deck ran out
+ok 34 - standings use competition ranking for ties
+ok 35 - random games with random resignations keep invariants and finish
+# tests 35
+# pass 35
+# fail 0
+PASS: 90 cards and 10 nobles matched engine values; all 115 master image paths, 215 web images and 3 UI images exist.

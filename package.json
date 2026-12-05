@@ -1,0 +1,14 @@
+{
+  "name": "subullan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs --public",
+    "test": "node --test engine/tests/*.test.mjs server/tests/*.test.mjs",
+    "dev": "node build.mjs --public && wrangler dev",
+    "deploy": "node build.mjs --public && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

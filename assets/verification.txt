@@ -1,0 +1,4 @@
+PASS: 90 cards matched original audit CSV for prestige, bonus, cost; 10 nobles matched v1 requirements and prestige.
+PASS: 40/30/20 levels; 100 distinct IDs; exact dimensions and transparent rounded corners; 6 icons and 6 tokens byte-identical to v1.
+PASS: 3 backs exact card dimensions with alpha.
+NOTE: automated data/render input checks, not OCR of rendered values or new physical card comparison. Existing artwork resolution and composition limitations remain.

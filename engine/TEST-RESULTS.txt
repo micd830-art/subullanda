@@ -1,0 +1,133 @@
+
+> splendor-base-engine@1.0.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> splendor-base-engine@1.0.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Simulated 7814 accepted commands.
+# Subtest: 90 cards and 10 unique nobles; balanced per level and color
+ok 1 - 90 cards and 10 unique nobles; balanced per level and color
+  ---
+  duration_ms: 2.110927
+  type: 'test'
+  ...
+# Subtest: setup 2 players
+ok 2 - setup 2 players
+  ---
+  duration_ms: 3.240134
+  type: 'test'
+  ...
+# Subtest: setup 3 players
+ok 3 - setup 3 players
+  ---
+  duration_ms: 1.205973
+  type: 'test'
+  ...
+# Subtest: setup 4 players
+ok 4 - setup 4 players
+  ---
+  duration_ms: 0.708954
+  type: 'test'
+  ...
+# Subtest: different colors, double threshold, no gold or duplicate colors
+ok 5 - different colors, double threshold, no gold or duplicate colors
+  ---
+  duration_ms: 2.380636
+  type: 'test'
+  ...
+# Subtest: only two or one available colors
+ok 6 - only two or one available colors
+  ---
+  duration_ms: 2.372964
+  type: 'test'
+  ...
+# Subtest: token return is mandatory and allows newly drawn gems and gold
+ok 7 - token return is mandatory and allows newly drawn gems and gold
+  ---
+  duration_ms: 1.362326
+  type: 'test'
+  ...
+# Subtest: reservation replacement and blind privacy, even without gold
+ok 8 - reservation replacement and blind privacy, even without gold
+  ---
+  duration_ms: 1.819467
+  type: 'test'
+  ...
+# Subtest: reserve cap and opponents cannot buy reserved cards
+ok 9 - reserve cap and opponents cannot buy reserved cards
+  ---
+  duration_ms: 0.902718
+  type: 'test'
+  ...
+# Subtest: purchase discounts, optional gold, exact payment and no mutation
+ok 10 - purchase discounts, optional gold, exact payment and no mutation
+  ---
+  duration_ms: 1.825787
+  type: 'test'
+  ...
+# Subtest: free purchase from own reservation does not affect market
+ok 11 - free purchase from own reservation does not affect market
+  ---
+  duration_ms: 1.781162
+  type: 'test'
+  ...
+# Subtest: empty deck produces null market slot and cannot reserve deck
+ok 12 - empty deck produces null market slot and cannot reserve deck
+  ---
+  duration_ms: 1.757234
+  type: 'test'
+  ...
+# Subtest: noble choice after any action: mandatory, max one per turn
+ok 13 - noble choice after any action: mandatory, max one per turn
+  ---
+  duration_ms: 2.933475
+  type: 'test'
+  ...
+# Subtest: noble uses cards only, not tokens
+ok 14 - noble uses cards only, not tokens
+  ---
+  duration_ms: 1.61533
+  type: 'test'
+  ...
+# Subtest: final round respects nonzero first seat and later player may win
+ok 15 - final round respects nonzero first seat and later player may win
+  ---
+  duration_ms: 1.489911
+  type: 'test'
+  ...
+# Subtest: tie breaker: fewest purchased cards, then shared win
+ok 16 - tie breaker: fewest purchased cards, then shared win
+  ---
+  duration_ms: 0.43251
+  type: 'test'
+  ...
+# Subtest: invalid actor, stale version, malformed commands, pass rejection
+ok 17 - invalid actor, stale version, malformed commands, pass rejection
+  ---
+  duration_ms: 0.725099
+  type: 'test'
+  ...
+# Subtest: JSON restore and deterministic seeded setup
+ok 18 - JSON restore and deterministic seeded setup
+  ---
+  duration_ms: 2.400591
+  type: 'test'
+  ...
+# Subtest: 90 complete simulated games with invariants after every command
+ok 19 - 90 complete simulated games with invariants after every command
+  ---
+  duration_ms: 3844.707632
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4019.553134

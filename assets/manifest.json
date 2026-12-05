@@ -1,0 +1,1988 @@
+{
+  "version": "5.0",
+  "resources": [
+    {
+      "id": "white",
+      "name": "자개",
+      "icon": "icons/white.png",
+      "token": "tokens/white.webp",
+      "count4p": 7
+    },
+    {
+      "id": "blue",
+      "name": "청금석",
+      "icon": "icons/blue.png",
+      "token": "tokens/blue.webp",
+      "count4p": 7
+    },
+    {
+      "id": "green",
+      "name": "옥",
+      "icon": "icons/green.png",
+      "token": "tokens/green.webp",
+      "count4p": 7
+    },
+    {
+      "id": "red",
+      "name": "산호",
+      "icon": "icons/red.png",
+      "token": "tokens/red.webp",
+      "count4p": 7
+    },
+    {
+      "id": "black",
+      "name": "흑옥",
+      "icon": "icons/black.png",
+      "token": "tokens/black.webp",
+      "count4p": 7
+    },
+    {
+      "id": "gold",
+      "name": "금",
+      "icon": "icons/gold.png",
+      "token": "tokens/gold.webp",
+      "count4p": 5
+    }
+  ],
+  "backs": {
+    "1": "backs/level1.webp",
+    "2": "backs/level2.webp",
+    "3": "backs/level3.webp"
+  },
+  "nobleRequirementSymbols": "rounded square number + v1 resource icon; development cards, not tokens",
+  "name": "수불란다 재제작",
+  "cards": [
+    {
+      "id": "white-L1-01",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 3,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/white-L1-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-02",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 4,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/white-L1-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-03",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 2,
+        "black": 1
+      },
+      "image": "cards/white-L1-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-04",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 2,
+        "green": 0,
+        "red": 0,
+        "black": 2
+      },
+      "image": "cards/white-L1-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-05",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 3,
+        "blue": 1,
+        "green": 0,
+        "red": 0,
+        "black": 1
+      },
+      "image": "cards/white-L1-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-06",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 2,
+        "green": 2,
+        "red": 0,
+        "black": 1
+      },
+      "image": "cards/white-L1-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-07",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 1,
+        "green": 1,
+        "red": 1,
+        "black": 1
+      },
+      "image": "cards/white-L1-07.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L1-08",
+      "level": 1,
+      "bonus": "white",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 1,
+        "green": 2,
+        "red": 1,
+        "black": 1
+      },
+      "image": "cards/white-L1-08.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L2-01",
+      "level": 2,
+      "bonus": "white",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 5,
+        "black": 0
+      },
+      "image": "cards/white-L2-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L2-02",
+      "level": 2,
+      "bonus": "white",
+      "prestige": 3,
+      "cost": {
+        "white": 6,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/white-L2-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L2-03",
+      "level": 2,
+      "bonus": "white",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 5,
+        "black": 3
+      },
+      "image": "cards/white-L2-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L2-04",
+      "level": 2,
+      "bonus": "white",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 1,
+        "red": 4,
+        "black": 2
+      },
+      "image": "cards/white-L2-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L2-05",
+      "level": 2,
+      "bonus": "white",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 3,
+        "red": 2,
+        "black": 2
+      },
+      "image": "cards/white-L2-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L2-06",
+      "level": 2,
+      "bonus": "white",
+      "prestige": 1,
+      "cost": {
+        "white": 2,
+        "blue": 3,
+        "green": 0,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/white-L2-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L3-01",
+      "level": 3,
+      "bonus": "white",
+      "prestige": 4,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 7
+      },
+      "image": "cards/white-L3-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L3-02",
+      "level": 3,
+      "bonus": "white",
+      "prestige": 4,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 0,
+        "red": 3,
+        "black": 6
+      },
+      "image": "cards/white-L3-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L3-03",
+      "level": 3,
+      "bonus": "white",
+      "prestige": 3,
+      "cost": {
+        "white": 0,
+        "blue": 3,
+        "green": 3,
+        "red": 5,
+        "black": 3
+      },
+      "image": "cards/white-L3-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "white-L3-04",
+      "level": 3,
+      "bonus": "white",
+      "prestige": 5,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 7
+      },
+      "image": "cards/white-L3-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-01",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 3
+      },
+      "image": "cards/blue-L1-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-02",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 4,
+        "black": 0
+      },
+      "image": "cards/blue-L1-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-03",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 2
+      },
+      "image": "cards/blue-L1-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-04",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 2,
+        "red": 0,
+        "black": 2
+      },
+      "image": "cards/blue-L1-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-05",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 1,
+        "green": 3,
+        "red": 1,
+        "black": 0
+      },
+      "image": "cards/blue-L1-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-06",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 0,
+        "green": 2,
+        "red": 2,
+        "black": 0
+      },
+      "image": "cards/blue-L1-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-07",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 0,
+        "green": 1,
+        "red": 1,
+        "black": 1
+      },
+      "image": "cards/blue-L1-07.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L1-08",
+      "level": 1,
+      "bonus": "blue",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 0,
+        "green": 1,
+        "red": 2,
+        "black": 1
+      },
+      "image": "cards/blue-L1-08.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L2-01",
+      "level": 2,
+      "bonus": "blue",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 5,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/blue-L2-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L2-02",
+      "level": 2,
+      "bonus": "blue",
+      "prestige": 3,
+      "cost": {
+        "white": 0,
+        "blue": 6,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/blue-L2-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L2-03",
+      "level": 2,
+      "bonus": "blue",
+      "prestige": 2,
+      "cost": {
+        "white": 5,
+        "blue": 3,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/blue-L2-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L2-04",
+      "level": 2,
+      "bonus": "blue",
+      "prestige": 2,
+      "cost": {
+        "white": 2,
+        "blue": 0,
+        "green": 0,
+        "red": 1,
+        "black": 4
+      },
+      "image": "cards/blue-L2-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L2-05",
+      "level": 2,
+      "bonus": "blue",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 2,
+        "green": 2,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/blue-L2-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L2-06",
+      "level": 2,
+      "bonus": "blue",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 2,
+        "green": 3,
+        "red": 0,
+        "black": 3
+      },
+      "image": "cards/blue-L2-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L3-01",
+      "level": 3,
+      "bonus": "blue",
+      "prestige": 4,
+      "cost": {
+        "white": 7,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/blue-L3-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L3-02",
+      "level": 3,
+      "bonus": "blue",
+      "prestige": 4,
+      "cost": {
+        "white": 6,
+        "blue": 3,
+        "green": 0,
+        "red": 0,
+        "black": 3
+      },
+      "image": "cards/blue-L3-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L3-03",
+      "level": 3,
+      "bonus": "blue",
+      "prestige": 3,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 3,
+        "red": 3,
+        "black": 5
+      },
+      "image": "cards/blue-L3-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "blue-L3-04",
+      "level": 3,
+      "bonus": "blue",
+      "prestige": 5,
+      "cost": {
+        "white": 7,
+        "blue": 3,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/blue-L3-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-01",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/green-L1-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-02",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 4
+      },
+      "image": "cards/green-L1-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-03",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 2,
+        "blue": 1,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L1-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-04",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 2,
+        "green": 0,
+        "red": 2,
+        "black": 0
+      },
+      "image": "cards/green-L1-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-05",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 3,
+        "green": 1,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L1-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-06",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 1,
+        "green": 0,
+        "red": 2,
+        "black": 2
+      },
+      "image": "cards/green-L1-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-07",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 1,
+        "green": 0,
+        "red": 1,
+        "black": 1
+      },
+      "image": "cards/green-L1-07.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L1-08",
+      "level": 1,
+      "bonus": "green",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 1,
+        "green": 0,
+        "red": 1,
+        "black": 2
+      },
+      "image": "cards/green-L1-08.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L2-01",
+      "level": 2,
+      "bonus": "green",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 5,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L2-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L2-02",
+      "level": 2,
+      "bonus": "green",
+      "prestige": 3,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 6,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L2-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L2-03",
+      "level": 2,
+      "bonus": "green",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 5,
+        "green": 3,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L2-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L2-04",
+      "level": 2,
+      "bonus": "green",
+      "prestige": 2,
+      "cost": {
+        "white": 4,
+        "blue": 2,
+        "green": 0,
+        "red": 0,
+        "black": 1
+      },
+      "image": "cards/green-L2-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L2-05",
+      "level": 2,
+      "bonus": "green",
+      "prestige": 1,
+      "cost": {
+        "white": 2,
+        "blue": 3,
+        "green": 0,
+        "red": 0,
+        "black": 2
+      },
+      "image": "cards/green-L2-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L2-06",
+      "level": 2,
+      "bonus": "green",
+      "prestige": 1,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 2,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/green-L2-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L3-01",
+      "level": 3,
+      "bonus": "green",
+      "prestige": 4,
+      "cost": {
+        "white": 0,
+        "blue": 7,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L3-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L3-02",
+      "level": 3,
+      "bonus": "green",
+      "prestige": 4,
+      "cost": {
+        "white": 3,
+        "blue": 6,
+        "green": 3,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L3-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L3-03",
+      "level": 3,
+      "bonus": "green",
+      "prestige": 3,
+      "cost": {
+        "white": 5,
+        "blue": 3,
+        "green": 0,
+        "red": 3,
+        "black": 3
+      },
+      "image": "cards/green-L3-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "green-L3-04",
+      "level": 3,
+      "bonus": "green",
+      "prestige": 5,
+      "cost": {
+        "white": 0,
+        "blue": 7,
+        "green": 3,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/green-L3-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-01",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/red-L1-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-02",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 1,
+      "cost": {
+        "white": 4,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/red-L1-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-03",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 2,
+        "green": 1,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/red-L1-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-04",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 2,
+        "blue": 0,
+        "green": 0,
+        "red": 2,
+        "black": 0
+      },
+      "image": "cards/red-L1-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-05",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 0,
+        "green": 0,
+        "red": 1,
+        "black": 3
+      },
+      "image": "cards/red-L1-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-06",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 2,
+        "blue": 0,
+        "green": 1,
+        "red": 0,
+        "black": 2
+      },
+      "image": "cards/red-L1-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-07",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 1,
+        "green": 1,
+        "red": 0,
+        "black": 1
+      },
+      "image": "cards/red-L1-07.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L1-08",
+      "level": 1,
+      "bonus": "red",
+      "prestige": 0,
+      "cost": {
+        "white": 2,
+        "blue": 1,
+        "green": 1,
+        "red": 0,
+        "black": 1
+      },
+      "image": "cards/red-L1-08.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L2-01",
+      "level": 2,
+      "bonus": "red",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 5
+      },
+      "image": "cards/red-L2-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L2-02",
+      "level": 2,
+      "bonus": "red",
+      "prestige": 3,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 6,
+        "black": 0
+      },
+      "image": "cards/red-L2-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L2-03",
+      "level": 2,
+      "bonus": "red",
+      "prestige": 2,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 5
+      },
+      "image": "cards/red-L2-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L2-04",
+      "level": 2,
+      "bonus": "red",
+      "prestige": 2,
+      "cost": {
+        "white": 1,
+        "blue": 4,
+        "green": 2,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/red-L2-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L2-05",
+      "level": 2,
+      "bonus": "red",
+      "prestige": 1,
+      "cost": {
+        "white": 2,
+        "blue": 0,
+        "green": 0,
+        "red": 2,
+        "black": 3
+      },
+      "image": "cards/red-L2-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L2-06",
+      "level": 2,
+      "bonus": "red",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 3,
+        "green": 0,
+        "red": 2,
+        "black": 3
+      },
+      "image": "cards/red-L2-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L3-01",
+      "level": 3,
+      "bonus": "red",
+      "prestige": 4,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 7,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/red-L3-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L3-02",
+      "level": 3,
+      "bonus": "red",
+      "prestige": 4,
+      "cost": {
+        "white": 0,
+        "blue": 3,
+        "green": 6,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/red-L3-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L3-03",
+      "level": 3,
+      "bonus": "red",
+      "prestige": 3,
+      "cost": {
+        "white": 3,
+        "blue": 5,
+        "green": 3,
+        "red": 0,
+        "black": 3
+      },
+      "image": "cards/red-L3-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "red-L3-04",
+      "level": 3,
+      "bonus": "red",
+      "prestige": 5,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 7,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/red-L3-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-01",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 3,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/black-L1-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-02",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 1,
+      "cost": {
+        "white": 0,
+        "blue": 4,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/black-L1-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-03",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 2,
+        "red": 1,
+        "black": 0
+      },
+      "image": "cards/black-L1-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-04",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 2,
+        "blue": 0,
+        "green": 2,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/black-L1-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-05",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 1,
+        "red": 3,
+        "black": 1
+      },
+      "image": "cards/black-L1-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-06",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 2,
+        "blue": 2,
+        "green": 0,
+        "red": 1,
+        "black": 0
+      },
+      "image": "cards/black-L1-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-07",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 1,
+        "green": 1,
+        "red": 1,
+        "black": 0
+      },
+      "image": "cards/black-L1-07.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L1-08",
+      "level": 1,
+      "bonus": "black",
+      "prestige": 0,
+      "cost": {
+        "white": 1,
+        "blue": 2,
+        "green": 1,
+        "red": 1,
+        "black": 0
+      },
+      "image": "cards/black-L1-08.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L2-01",
+      "level": 2,
+      "bonus": "black",
+      "prestige": 2,
+      "cost": {
+        "white": 5,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/black-L2-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L2-02",
+      "level": 2,
+      "bonus": "black",
+      "prestige": 3,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 6
+      },
+      "image": "cards/black-L2-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L2-03",
+      "level": 2,
+      "bonus": "black",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 5,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/black-L2-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L2-04",
+      "level": 2,
+      "bonus": "black",
+      "prestige": 2,
+      "cost": {
+        "white": 0,
+        "blue": 1,
+        "green": 4,
+        "red": 2,
+        "black": 0
+      },
+      "image": "cards/black-L2-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L2-05",
+      "level": 2,
+      "bonus": "black",
+      "prestige": 1,
+      "cost": {
+        "white": 3,
+        "blue": 2,
+        "green": 2,
+        "red": 0,
+        "black": 0
+      },
+      "image": "cards/black-L2-05.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L2-06",
+      "level": 2,
+      "bonus": "black",
+      "prestige": 1,
+      "cost": {
+        "white": 3,
+        "blue": 0,
+        "green": 3,
+        "red": 0,
+        "black": 2
+      },
+      "image": "cards/black-L2-06.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L3-01",
+      "level": 3,
+      "bonus": "black",
+      "prestige": 4,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 7,
+        "black": 0
+      },
+      "image": "cards/black-L3-01.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L3-02",
+      "level": 3,
+      "bonus": "black",
+      "prestige": 4,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 3,
+        "red": 6,
+        "black": 3
+      },
+      "image": "cards/black-L3-02.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L3-03",
+      "level": 3,
+      "bonus": "black",
+      "prestige": 3,
+      "cost": {
+        "white": 3,
+        "blue": 3,
+        "green": 5,
+        "red": 3,
+        "black": 0
+      },
+      "image": "cards/black-L3-03.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    },
+    {
+      "id": "black-L3-04",
+      "level": 3,
+      "bonus": "black",
+      "prestige": 5,
+      "cost": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 7,
+        "black": 3
+      },
+      "image": "cards/black-L3-04.webp",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1086,
+        1448
+      ]
+    }
+  ],
+  "nobles": [
+    {
+      "id": "noble-01",
+      "prestige": 3,
+      "requirements": {
+        "white": 4,
+        "blue": 4,
+        "green": 0,
+        "red": 0,
+        "black": 0
+      },
+      "image": "nobles/noble-01.webp",
+      "role": "왕",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-02",
+      "prestige": 3,
+      "requirements": {
+        "white": 0,
+        "blue": 4,
+        "green": 4,
+        "red": 0,
+        "black": 0
+      },
+      "image": "nobles/noble-02.webp",
+      "role": "왕비",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-03",
+      "prestige": 3,
+      "requirements": {
+        "white": 0,
+        "blue": 0,
+        "green": 4,
+        "red": 4,
+        "black": 0
+      },
+      "image": "nobles/noble-03.webp",
+      "role": "왕세자",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-04",
+      "prestige": 3,
+      "requirements": {
+        "white": 0,
+        "blue": 0,
+        "green": 0,
+        "red": 4,
+        "black": 4
+      },
+      "image": "nobles/noble-04.webp",
+      "role": "대비",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-05",
+      "prestige": 3,
+      "requirements": {
+        "white": 4,
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "black": 4
+      },
+      "image": "nobles/noble-05.webp",
+      "role": "공주",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-06",
+      "prestige": 3,
+      "requirements": {
+        "white": 3,
+        "blue": 3,
+        "green": 3,
+        "red": 0,
+        "black": 0
+      },
+      "image": "nobles/noble-06.webp",
+      "role": "종친",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-07",
+      "prestige": 3,
+      "requirements": {
+        "white": 0,
+        "blue": 3,
+        "green": 3,
+        "red": 3,
+        "black": 0
+      },
+      "image": "nobles/noble-07.webp",
+      "role": "원로 문신",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-08",
+      "prestige": 3,
+      "requirements": {
+        "white": 0,
+        "blue": 0,
+        "green": 3,
+        "red": 3,
+        "black": 3
+      },
+      "image": "nobles/noble-08.webp",
+      "role": "고위 무관",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-09",
+      "prestige": 3,
+      "requirements": {
+        "white": 3,
+        "blue": 0,
+        "green": 0,
+        "red": 3,
+        "black": 3
+      },
+      "image": "nobles/noble-09.webp",
+      "role": "양반가 부인",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "noble-10",
+      "prestige": 3,
+      "requirements": {
+        "white": 3,
+        "blue": 3,
+        "green": 0,
+        "red": 0,
+        "black": 3
+      },
+      "image": "nobles/noble-10.webp",
+      "role": "고위 문신",
+      "requirementUnit": "development_cards",
+      "renderMode": "AI redraw at native resolution",
+      "nativePixels": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "cardSize": [
+    1086,
+    1448
+  ],
+  "nobleSize": [
+    1254,
+    1254
+  ],
+  "complete": true,
+  "missing": [],
+  "reviewStatus": {
+    "unreviewed": [],
+    "pendingCorrections": []
+  },
+  "assetCount": 103,
+  "encoding": "Lossless WebP; native pixels; no resizing or cropping",
+  "backNativePixels": {
+    "back-level1": [
+      1086,
+      1448
+    ],
+    "back-level2": [
+      1086,
+      1448
+    ],
+    "back-level3": [
+      1086,
+      1448
+    ]
+  }
+}

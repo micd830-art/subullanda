@@ -1,0 +1,2 @@
+desktop: assets, market, nobles, opponents, card/noble preview, drag, AI turn cycle, reserve, mock-storage resume passed
+mobile: assets, market, nobles, opponents, card/noble preview, drag, AI turn cycle, reserve, mock-storage resume passed

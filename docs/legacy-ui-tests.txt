@@ -1,0 +1,2 @@
+desktop passed: layout, drag, token take, reservation, privacy
+mobile passed: layout, drag, token take, reservation, privacy

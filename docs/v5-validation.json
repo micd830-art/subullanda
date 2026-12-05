@@ -1,0 +1,59 @@
+{
+  "replacedImages": 103,
+  "exactAssetMatch": true,
+  "cardAspectRatio": "3:4",
+  "nobleAspectRatio": "1:1",
+  "runtimePaths": "PASS 115 master paths + 215 web images + 3 UI images (assets/ui)",
+  "browserVisualCheck": "PASS 2026-12-05: tests/responsive-v5.py, 30 screen checks across 6 viewport sizes in Chrome (docs/responsive-v5.json, docs/v5-screenshots). Real-device touch testing not done.",
+  "imageChecks": [
+    {
+      "folder": "cards",
+      "count": 90,
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "exactMatch": true
+    },
+    {
+      "folder": "nobles",
+      "count": 10,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "exactMatch": true
+    },
+    {
+      "folder": "backs",
+      "count": 3,
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "exactMatch": true
+    }
+  ],
+  "engineTests": {
+    "passed": 35,
+    "failed": 0,
+    "note": "adds resign/spectator tests (turn skipping, 2p instant win, standings, random resignations) and stalemate rule tests",
+    "aiSelfPlayGamesFinished": "710/710 (2p and 3p, normal/hard/expert)"
+  },
+  "build": "PASS",
+  "javascriptSyntax": "PASS",
+  "version": "5.7",
+  "webImages": {
+    "boardFirstScreenMB": 1.5,
+    "previousBoardFirstScreenMB": 57,
+    "cardZoomKB": 390,
+    "generator": "tools/make-web-assets.py"
+  },
+  "resultScreen": "Rendered 2p/3p/4p, tie for first, resign cases at 320x568, 390x844, 844x390, 1366x768: no overflow outside the dialog, chart tooltip works. In-app flows checked: solo resign -> spectate (fast) -> result; local 2p resign -> instant result -> rematch; resumed save finishing.",
+  "soundEffects": "15 synthesized effects rendered offline in Chrome: all audible, peak <= 0.47, no NaN.",
+  "theme": "Hanji theme: text contrast ink 11.2-13.7:1, muted/vermilion >= 4.66:1 on the darkest paper facet; chart series re-validated on #f7f1e3 (all checks pass). Screens checked at 320x568, 390x844, 844x390, 1440x900; responsive-v5.py 30/30; result screens 0 overflow; in-app flows without errors.",
+  "interaction": "tests/interaction-v5.py PASS: tap/drag for tokens, cards, decks, reserved cards, returns, payment (mouse 1366x768, touch 390x844 and 844x390) + 4 keyboard focus checks.",
+  "readability": "Board cost digits 9.2px (phones) to 13.6px (1440x900), previously 3-7px; my area visible without scrolling at 320x568 (docked), 390x844, 844x390 (4-column layout), 1366x768, 1440x900.",
+  "artUpdate": "Applied edge-fix (16 cards + noble-07) then art-fix (17 cards; 5 overlap, art-fix wins): 28 cards + 1 noble changed. Printed prestige/bonus/costs of all 28 checked against the manifest: all match. Sizes, transparent corners and opaque interiors verified.",
+  "backDots": "Replaced by brush numerals 一/二/三 (Ma Shan Zheng, OFL) at the bottom centre of the three backs, over a soft wash of each back's paper colour; on the board the numeral is about 8-16 CSS px wide."
+}

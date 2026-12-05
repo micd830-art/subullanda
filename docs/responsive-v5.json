@@ -1,0 +1,272 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "screen": "market",
+    "faces": 20,
+    "pass": true
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "screen": "card-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "screen": "noble-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "screen": "reserved-card",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "screen": "opponent-detail",
+    "faces": 22,
+    "pass": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "screen": "market",
+    "faces": 20,
+    "pass": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "screen": "card-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "screen": "noble-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "screen": "reserved-card",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "screen": "opponent-detail",
+    "faces": 22,
+    "pass": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "screen": "market",
+    "faces": 20,
+    "pass": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "screen": "card-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "screen": "noble-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "screen": "reserved-card",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "screen": "opponent-detail",
+    "faces": 22,
+    "pass": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "screen": "market",
+    "faces": 20,
+    "pass": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "screen": "card-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "screen": "noble-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "screen": "reserved-card",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "screen": "opponent-detail",
+    "faces": 22,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "screen": "market",
+    "faces": 20,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "screen": "card-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "screen": "noble-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "screen": "reserved-card",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "screen": "opponent-detail",
+    "faces": 22,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "screen": "market",
+    "faces": 20,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "screen": "card-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "screen": "noble-dialog",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "screen": "reserved-card",
+    "faces": 21,
+    "pass": true
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "screen": "opponent-detail",
+    "faces": 22,
+    "pass": true
+  }
+]

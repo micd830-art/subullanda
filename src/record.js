@@ -1,0 +1,4 @@
+import {card,total,score} from '../engine/dist/index.js';
+// One log entry per accepted command, shared by the browser and the room server:
+// round, seat, action, scores after, plus what the result screen needs. t = game time (ms), turnMs = time spent on this turn.
+export function logEntryOf(old,next,a,seat,t,turnMs){const p0=old.players[seat],p1=next.players[seat],e={r:old.round,p:seat,a:a.type,s:next.players.map(score),t:Math.round(t)};if(a.type==='takeDifferent'||a.type==='takeDouble')e.n=total(p1.tokens)-total(p0.tokens);else if(a.type==='returnTokens')e.n=total(p0.tokens)-total(p1.tokens);else if(a.type==='buy'){e.id=a.cardId;e.g=p0.tokens.gold-p1.tokens.gold}else if(a.type==='reserveMarket'||a.type==='reserveDeck'){e.l=card(p1.reserved.at(-1).cardId).level}if(p1.nobles.length>p0.nobles.length)e.nb=p1.nobles.at(-1);if(a.type!=='resign'&&(next.phase==='finished'||next.currentPlayer!==old.currentPlayer))e.d=Math.max(0,Math.round(turnMs));return e}

@@ -1,0 +1,2 @@
+desktop: solo setup, mixed levels, AI turn cycle, reserve, mock-storage save/reinitialize/resume passed
+mobile: solo setup, mixed levels, AI turn cycle, reserve, mock-storage save/reinitialize/resume passed

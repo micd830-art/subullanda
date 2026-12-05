@@ -1,0 +1,1 @@
+export const THEME={title:'수불란다',subtitle:'조선의 교역과 명성',resources:{white:{name:'자개',symbol:'✧'},blue:{name:'청금석',symbol:'✦'},green:{name:'옥',symbol:'◈'},red:{name:'산호',symbol:'✿'},black:{name:'흑옥',symbol:'⬟'},gold:{name:'금',symbol:'金'}}};
