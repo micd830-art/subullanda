@@ -473,3 +473,10 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
  .res-row>*{width:72px}.noble-row .zoomable{width:68px}
  .tab-head{font-size:0;gap:2px}.tab-head b{font-size:13px}
 }
+/* two of the same trade good */
+.bank-token{position:relative}
+.x2{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:3;font-style:normal;font-weight:800;font-size:12px;line-height:1;padding:3px 6px;border-radius:9px;background:var(--seal);color:var(--seal-ink);box-shadow:0 1px 3px rgba(60,40,20,.35)}
+/* the opened chat stays see-through so the board shows behind it */
+.chat-panel{background:rgba(251,247,238,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 8px 24px rgba(40,28,15,.18)}
+.chat-head,.chat-form{background:transparent}
+.chat-form input{background:rgba(255,253,248,.85)}
