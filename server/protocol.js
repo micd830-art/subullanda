@@ -2,11 +2,12 @@
 import {viewFor,TOKEN_COLORS} from '../engine/dist/index.js';
 export const LEVELS=['easy','normal','hard','expert'];
 export const TIMERS=[0,30,60,90,120];
+export const TARGETS=[15,18,19,20];
 export const clip=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,'').trim().slice(0,n);
 export function cleanSettings(raw,humans){
  const s=raw&&typeof raw==='object'?raw:{};
  const size=Math.max(2,humans,Math.min(4,Math.floor(Number(s.size))||4));
- return {size:Math.min(4,size),ai:LEVELS.includes(s.ai)?s.ai:'normal',timer:TIMERS.includes(Number(s.timer))?Number(s.timer):0};
+ return {size:Math.min(4,size),ai:LEVELS.includes(s.ai)?s.ai:'normal',timer:TIMERS.includes(Number(s.timer))?Number(s.timer):0,target:TARGETS.includes(Number(s.target))?Number(s.target):15};
 }
 // Whitelist the fields of each action and coerce types; the engine does the real rule check.
 export function cleanAction(a){

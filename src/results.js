@@ -19,7 +19,7 @@ export const Results=(()=>{
   const per=s.players.map((p,i)=>({i,id:p.id,name:p.name,score:score(p),cards:[1,2,3].map(l=>p.purchased.filter(id=>card(id).level===l).length),nobles:p.nobles.length,bon:bonuses(p),reserves:0,taken:0,gold:0,turns:0,time:0,longest:0,resigned:out.includes(p.id),resignRound:null,ai:!!bots[p.id],level:bots[p.id]}));
   for(const x of log){const q=per[x.p];if(!q)continue;if(x.a==='takeDifferent'||x.a==='takeDouble')q.taken+=x.n||0;else if(x.a==='reserveMarket'||x.a==='reserveDeck')q.reserves++;else if(x.a==='buy')q.gold+=x.g||0;else if(x.a==='resign')q.resignRound=x.r;if(typeof x.d==='number'){q.turns++;q.time+=x.d;q.longest=Math.max(q.longest,x.d);}}
   return per;}
- function endReason(ctx,per){if(ctx.reason)return ctx.reason;const out=ctx.state.resigned??[];const live=per.filter(q=>!q.resigned);if(out.length&&live.length===1)return '기권으로 종료';return Math.max(...live.map(q=>q.score))>=15?'15점 도달':'둘 수 있는 행동이 없어 종료';}
+ function endReason(ctx,per){if(ctx.reason)return ctx.reason;const out=ctx.state.resigned??[];const live=per.filter(q=>!q.resigned);if(out.length&&live.length===1)return '기권으로 종료';const goal=ctx.state.target??15;return Math.max(...live.map(q=>q.score))>=goal?`${goal}점 도달`:'둘 수 있는 행동이 없어 종료';}
  function head(ctx,st,per){const winners=st.filter(x=>x.rank===1&&!x.resigned).map(x=>per.find(q=>q.id===x.id).name);const shared=winners.length>1;let title,sub='';
   const me=ctx.me?st.find(x=>x.id===ctx.me):null;if(me){if(me.rank===1&&!me.resigned)title=shared?'공동 승리!':'승리!';else{title=me.resigned?`${me.rank}위 · 기권`:`${me.rank}위`;sub=`우승 ${winners.map(esc).join(' · ')}`;}}
   else title=`${winners.map(esc).join(' · ')} ${shared?'공동 승리':'승리'}`;

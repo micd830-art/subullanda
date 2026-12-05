@@ -28,6 +28,7 @@ export interface State {
     phase: Phase;
     finalRound: number | null;
     winners: string[];
+    target?: number;
 }
 export type PrimaryAction = {
     type: 'takeDifferent';
@@ -71,12 +72,17 @@ export type Result = {
 };
 export declare const total: (t: Tokens) => number;
 export declare const active: (s: State) => Player;
+export declare const TARGETS: readonly [15, 18, 19, 20];
+export declare const targetOf: (s: {
+    target?: number;
+}) => number;
 export declare function createGame(players: readonly {
     id: string;
     name: string;
 }[], options?: {
     firstPlayer?: number;
     random?: () => number;
+    target?: number;
 }): State;
 export declare function bonuses(p: Player): Gems;
 export declare function score(p: Player): number;
@@ -104,6 +110,7 @@ export declare function simulate(state: State, actorId: string, action: Action):
 export declare function viewFor(s: State, viewerId: string | null): {
     schema: 1;
     version: number;
+    target: number;
     phase: Phase;
     round: number;
     completedTurns: number;

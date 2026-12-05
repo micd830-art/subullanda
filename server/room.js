@@ -127,7 +127,7 @@ export class Room extends DurableObject{
   const r=this.room,now=Date.now(),humans=r.seats.length,n=Math.max(2,humans,r.settings.size);
   for(let i=humans,k=1;i<n;i++,k++)r.seats.push({name:this.uniqueName(`AI ${k}`),token:null,ai:r.settings.ai,left:false,offAt:0});
   const players=r.seats.map((s,i)=>({id:'p'+i,name:s.name}));
-  r.g=createGame(players,{firstPlayer:crypto.getRandomValues(new Uint32Array(1))[0]%players.length});
+  r.g=createGame(players,{target:r.settings.target??15,firstPlayer:crypto.getRandomValues(new Uint32Array(1))[0]%players.length});
   assertInvariants(r.g);
   Object.assign(r,{status:'playing',startedAt:now,endedAt:0,log:[],last:null,turnKey:'',deadline:0,reason:'',touched:now});
   for(const s of r.seats)s.offAt=0;

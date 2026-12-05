@@ -72,3 +72,11 @@ test('gold is a wildcard but can only be gained by reserving; it never counts as
  const res=applyCommand(s,'a',{expectedVersion:s.version,action:{type:'takeDifferent',colors:['gold','white','blue']}});assert.equal(res.ok,false);
  const p=s.players[0];assert.equal(bonuses(p).gold??0,0);
 });
+
+test('a longer game to 18, 19 or 20 points ends only when that target is reached, and never gets stuck',()=>{
+ assert.throws(()=>createGame([{id:'a',name:'A'},{id:'b',name:'B'}],{target:17}));
+ for(const target of [18,19,20])for(const n of [2,3,4]){for(let g=0;g<6;g++){const r=rng(target*97+n*13+g);let s=createGame(Array.from({length:n},(_,i)=>({id:'p'+i,name:'P'+i})),{random:r,target});
+  assert.equal(viewFor(s,'p0').target,target);let first=null;
+  for(let k=0;k<3000&&s.phase!=='finished';k++){const id=s.players[s.currentPlayer].id;s=applyCommand(s,id,{expectedVersion:s.version,action:chooseAIAction(viewFor(s,id),g%2?'normal':'hard',{random:r})}).state;if(first===null&&s.finalRound!==null)first=Math.max(...s.players.map(score))}
+  assert.equal(s.phase,'finished',`${target} points, ${n} players, game ${g} finished`);assert.ok(first>=target,'the last round starts only at the target');assert.ok(Math.max(...s.players.map(score))>=target)}}
+});

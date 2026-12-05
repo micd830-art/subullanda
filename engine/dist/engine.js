@@ -19,10 +19,16 @@ function shuffle(array, random) { const a = [...array]; for (let i = a.length - 
     [a[i], a[j]] = [a[j], a[i]];
 } return a; }
 function secureRandom() { const a = new Uint32Array(1); globalThis.crypto.getRandomValues(a); return a[0] / 4294967296; }
+// Prestige that starts the last round: 15 by the rules; 18, 19 or 20 for a longer game.
+export const TARGETS = [15, 18, 19, 20];
+export const targetOf = (s) => s.target ?? 15;
 export function createGame(players, options = {}) {
     const n = players.length, first = options.firstPlayer ?? 0;
     if (n < 2 || n > 4 || !Number.isInteger(first) || first < 0 || first >= n || new Set(players.map(p => p.id)).size !== n || players.some(p => typeof p.id !== 'string' || !p.id.trim() || typeof p.name !== 'string' || !p.name.trim()))
         throw new Error('Invalid players or first player');
+    const target = options.target ?? 15;
+    if (!TARGETS.includes(target))
+        throw new Error('Invalid target score');
     const rng = options.random ?? secureRandom;
     const decks = { 1: [], 2: [], 3: [] };
     const market = { 1: [], 2: [], 3: [] };
@@ -30,7 +36,7 @@ export function createGame(players, options = {}) {
         decks[l] = shuffle(CARDS.filter(c => c.level === l).map(c => c.id), rng);
         market[l] = decks[l].splice(0, 4);
     }
-    const s = { schema: 1, version: 0, players: players.map(p => ({ id: p.id, name: p.name, tokens: tokens(), purchased: [], reserved: [], nobles: [] })), bank: supply(n), decks, market, nobles: shuffle(NOBLES.map(n => n.id), rng).slice(0, n + 1), firstPlayer: first, currentPlayer: first, round: 1, completedTurns: 0, phase: 'action', finalRound: null, winners: [], resigned: [] };
+    const s = { schema: 1, version: 0, players: players.map(p => ({ id: p.id, name: p.name, tokens: tokens(), purchased: [], reserved: [], nobles: [] })), bank: supply(n), decks, market, nobles: shuffle(NOBLES.map(n => n.id), rng).slice(0, n + 1), firstPlayer: first, currentPlayer: first, round: 1, completedTurns: 0, phase: 'action', finalRound: null, winners: [], resigned: [], target };
     assertInvariants(s);
     return s;
 }
@@ -121,7 +127,7 @@ function advance(s) { const n = s.players.length; let i = s.currentPlayer, wrapp
     }
     s.round++;
 } s.currentPlayer = i; s.phase = 'action'; }
-function finishTurn(s) { if (s.finalRound === null && score(active(s)) >= 15)
+function finishTurn(s) { if (s.finalRound === null && score(active(s)) >= targetOf(s))
     s.finalRound = s.round; s.completedTurns++; advance(s); }
 // A resigning seat becomes a spectator: tokens go back to the supply, reserved cards to the bottom of their decks.
 function resignSeat(s, id) { const i = s.players.findIndex(p => p.id === id), p = s.players[i], wasActive = i === s.currentPlayer; transfer(p.tokens, s.bank, { ...p.tokens }); for (const r of p.reserved)
@@ -258,10 +264,12 @@ catch (e) {
 } }
 // AI search only: the same rule checks as applyCommand on an already valid state, without the full invariant audit (about 2x faster per simulated move).
 export function simulate(state, actorId, action) { requireRule(state.phase !== 'finished', 'FINISHED', '게임이 종료되었습니다.'); requireRule(active(state).id === actorId, 'NOT_YOUR_TURN', '현재 차례의 플레이어가 아닙니다.'); const s = structuredClone(state); runAction(s, action); s.version++; return s; }
-export function viewFor(s, viewerId) { return { schema: s.schema, version: s.version, phase: s.phase, round: s.round, completedTurns: s.completedTurns, firstPlayer: s.players[s.firstPlayer].id, currentPlayer: s.phase === 'finished' ? null : active(s).id, finalRound: s.finalRound, winners: [...s.winners], resigned: [...resignedIds(s)], bank: { ...s.bank }, market: structuredClone(s.market), deckCounts: Object.fromEntries(LEVELS.map(l => [l, s.decks[l].length])), nobles: [...s.nobles], players: s.players.map(p => ({ id: p.id, name: p.name, tokens: { ...p.tokens }, purchased: [...p.purchased], reserved: p.reserved.map(r => ({ level: card(r.cardId).level, source: r.source, cardId: p.id === viewerId ? r.cardId : null })), nobles: [...p.nobles], bonuses: bonuses(p), score: score(p), resigned: resignedIds(s).includes(p.id) })), legalActions: s.phase !== 'finished' && viewerId === active(s).id ? legalActions(s) : [] }; }
+export function viewFor(s, viewerId) { return { schema: s.schema, version: s.version, target: targetOf(s), phase: s.phase, round: s.round, completedTurns: s.completedTurns, firstPlayer: s.players[s.firstPlayer].id, currentPlayer: s.phase === 'finished' ? null : active(s).id, finalRound: s.finalRound, winners: [...s.winners], resigned: [...resignedIds(s)], bank: { ...s.bank }, market: structuredClone(s.market), deckCounts: Object.fromEntries(LEVELS.map(l => [l, s.decks[l].length])), nobles: [...s.nobles], players: s.players.map(p => ({ id: p.id, name: p.name, tokens: { ...p.tokens }, purchased: [...p.purchased], reserved: p.reserved.map(r => ({ level: card(r.cardId).level, source: r.source, cardId: p.id === viewerId ? r.cardId : null })), nobles: [...p.nobles], bonuses: bonuses(p), score: score(p), resigned: resignedIds(s).includes(p.id) })), legalActions: s.phase !== 'finished' && viewerId === active(s).id ? legalActions(s) : [] }; }
 // Invariants check engine output and trusted storage restores; never accept client-supplied State.
 export function assertInvariants(s) {
     const fail = (m) => { throw new Error(`Invariant: ${m}`); };
+    if (s.target !== undefined && !TARGETS.includes(s.target))
+        fail('target');
     const n = s.players.length;
     if (s.schema !== 1 || n < 2 || n > 4 || new Set(s.players.map(p => p.id)).size !== n)
         fail('players/schema');

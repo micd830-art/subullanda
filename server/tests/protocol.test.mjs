@@ -38,7 +38,7 @@ test('actions are whitelisted and coerced before the engine sees them',()=>{
  assert.deepEqual(publicAction({type:'reserveMarket',cardId:'1-01'},1,1),{type:'reserveMarket',cardId:'1-01'});
 });
 test('room settings are clamped to allowed values',()=>{
- assert.deepEqual(cleanSettings({size:9,ai:'god',timer:7},1),{size:4,ai:'normal',timer:0});
- assert.deepEqual(cleanSettings({size:2,ai:'expert',timer:60},3),{size:3,ai:'expert',timer:60});
- assert.deepEqual(cleanSettings(null,1),{size:4,ai:'normal',timer:0});
+ assert.deepEqual(cleanSettings({size:9,ai:'god',timer:7,target:17},1),{size:4,ai:'normal',timer:0,target:15});
+ assert.deepEqual(cleanSettings({size:2,ai:'expert',timer:60,target:20},3),{size:3,ai:'expert',timer:60,target:20});
+ assert.deepEqual(cleanSettings(null,1),{size:4,ai:'normal',timer:0,target:15});
 });

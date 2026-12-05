@@ -20,7 +20,8 @@ function context(v, hard) {
     const enemies = v.players.filter(q => q.id !== p.id && !q.resigned);
     const maxEnemy = Math.max(...enemies.map(q => q.score));
     const pressure = Math.max(p.score, maxEnemy);
-    const stage = Math.min(1, Math.max(0, (pressure - 3) / 11));
+    const goal = v.target ?? 15;
+    const stage = Math.min(1, Math.max(0, (pressure - 3) / (goal - 4)));
     const ids = [...market(v), ...p.reserved.flatMap(r => r.cardId ? [r.cardId] : [])];
     const isLast = v.finalRound !== null;
     const value = (id) => { const c = card(id); const b = p.bonuses[c.bonus]; const demand = sum(ids.map(x => Math.max(0, card(x).cost[c.bonus] - b))) / Math.max(ids.length, 1); return c.prestige * (1.65 + stage * 1.55) + (1 - stage) * (1.7 + Math.min(1.1, demand * .3) / (1 + b * .2)) + nobleGain(v, p, id) * (hard ? 1.2 : .8); };
@@ -39,7 +40,7 @@ function context(v, hard) {
                 if (isLast)
                     return pts > 0 ? pts * 100 - 1 : -30;
                 let cost = total({ ...tokens(), ...a.payment });
-                return 2.6 + value(a.cardId) * .92 - cost * .26 + deny(a.cardId) + (p.score + pts >= 15 ? 35 : 0) - (hard && pressure >= 12 && pts === 0 ? 1.8 : 0);
+                return 2.6 + value(a.cardId) * .92 - cost * .26 + deny(a.cardId) + (p.score + pts >= goal ? 35 : 0) - (hard && pressure >= goal - 3 && pts === 0 ? 1.8 : 0);
             }
             case 'takeDifferent':
             case 'takeDouble': {
@@ -88,7 +89,7 @@ function improvePayment(v, a, hard) { if (a.type !== 'buy' || !hard)
     }
 } return { ...a, payment: best }; }
 // Reconstruct only from the acting player's public view, never the actual hidden state.
-export function sampleState(v, rng) { const known = new Set([...market(v), ...v.players.flatMap(p => [...p.purchased, ...p.reserved.flatMap(r => r.cardId ? [r.cardId] : [])])]); const pools = Object.fromEntries(LEVELS.map(l => [l, shuffled(CARDS.filter(c => c.level === l && !known.has(c.id)).map(c => c.id), rng)])); const players = v.players.map(p => ({ ...asPlayer(p), reserved: p.reserved.map(r => ({ source: r.source, cardId: r.cardId ?? pools[r.level].pop() })) })); const s = { schema: 1, version: v.version, players, bank: { ...v.bank }, decks: pools, market: structuredClone(v.market), nobles: [...v.nobles], firstPlayer: players.findIndex(p => p.id === v.firstPlayer), currentPlayer: players.findIndex(p => p.id === v.currentPlayer), round: v.round, completedTurns: v.completedTurns, phase: v.phase, finalRound: v.finalRound, winners: [...v.winners], resigned: [...v.resigned] }; for (const l of LEVELS)
+export function sampleState(v, rng) { const known = new Set([...market(v), ...v.players.flatMap(p => [...p.purchased, ...p.reserved.flatMap(r => r.cardId ? [r.cardId] : [])])]); const pools = Object.fromEntries(LEVELS.map(l => [l, shuffled(CARDS.filter(c => c.level === l && !known.has(c.id)).map(c => c.id), rng)])); const players = v.players.map(p => ({ ...asPlayer(p), reserved: p.reserved.map(r => ({ source: r.source, cardId: r.cardId ?? pools[r.level].pop() })) })); const s = { schema: 1, version: v.version, players, bank: { ...v.bank }, decks: pools, market: structuredClone(v.market), nobles: [...v.nobles], firstPlayer: players.findIndex(p => p.id === v.firstPlayer), currentPlayer: players.findIndex(p => p.id === v.currentPlayer), round: v.round, completedTurns: v.completedTurns, phase: v.phase, finalRound: v.finalRound, winners: [...v.winners], resigned: [...v.resigned], target: v.target }; for (const l of LEVELS)
     if (pools[l].length !== v.deckCounts[l])
         throw new Error('AI hidden pool count mismatch'); assertInvariants(s); return s; }
 // Engine potential: value of the best reachable cards and nobles, discounted by the turns still needed.

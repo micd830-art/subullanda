@@ -490,3 +490,5 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 /* the player whose turn it is (other than me) gets a purple frame */
 .opponent.current{border-color:#7a4fb0!important;box-shadow:0 0 0 2px #7a4fb0,0 0 16px rgba(122,79,176,.35)!important}
 .opponent.current .player-title>span:first-child{color:#5a3591}
+.goal-chip{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--muted);white-space:nowrap}
+@media(max-width:700px){.goal-chip{font-size:10.5px;padding:1px 6px}}
