@@ -419,3 +419,57 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 @keyframes reserve-pulse{50%{outline-color:rgba(166,61,42,.35)}}
 .reduce .market.reserving .market-row .card,.reduce .market.reserving .deck{animation:none}
 @media(max-width:700px){.hand-btn{margin-left:6px;padding:2px 7px;font-size:11px}}
+/* v6.0: hand view ("패") — sticky header with the close button at the top right, summary chips, table-like card columns */
+.dialog.hand-dialog{width:min(100%,720px);padding:0;gap:0;grid-template-columns:minmax(0,1fr)}
+.hand-head,.zoom-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;background:linear-gradient(rgba(250,245,234,.97),rgba(250,245,234,.97)),url(assets/ui/hanji-fiber.webp?v=5.3) 0 0/480px 480px;border-bottom:1px solid var(--line)}
+.zoom-head{padding:0 0 8px;background:none;border:0;position:static}
+.hand-who{display:flex;align-items:baseline;gap:8px;min-width:0}
+.hand-who strong{font-family:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-tag{font-size:12px;padding:1px 6px;border-radius:3px;background:rgba(96,76,52,.12);color:var(--ink)}
+.hand-score{font-size:14px;color:var(--muted);white-space:nowrap}.hand-score b{font-size:22px;color:var(--seal);margin-right:1px}
+.x-close{flex:none;width:40px;height:40px;padding:0!important;border-radius:50%;font-size:18px;line-height:1;display:grid;place-items:center;background:var(--card)}
+.x-close:not(:disabled):hover{background:var(--seal);color:var(--seal-ink);border-color:var(--seal)}
+.back-btn{padding:8px 10px!important;font-size:14px}
+.hand-body{padding:12px 18px 18px;display:grid;gap:12px}
+.hand-body h3{display:flex;align-items:baseline;gap:6px;font-size:15px;margin:2px 0 0}
+.hand-body h3 b{color:var(--seal)}
+.hand-body h3 small{margin-left:auto;font-weight:400}
+.hand-sum{display:grid;gap:6px;padding:10px 12px;background:rgba(96,76,52,.06);border-radius:6px}
+.sum-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sum-label{width:78px;flex:none;font-size:13px;color:var(--muted)}.sum-label b{color:var(--ink);font-size:15px}
+.sum-items{display:flex;gap:6px;flex-wrap:wrap}
+.sum-item{display:inline-flex;align-items:center;gap:3px;padding:2px 7px 2px 3px;border-radius:14px;background:var(--paper-hi);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sum-item img{width:24px;height:24px;object-fit:contain}
+.sum-item b{font-size:14px;min-width:.7em;text-align:center}
+.sum-item.zero{opacity:.42}
+.bonus-chip img{width:20px;height:24px}
+.tableau{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.4vw,12px);align-items:start}
+.tab-col{display:grid;gap:5px;min-width:0}
+.tab-head{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--muted);white-space:nowrap}
+.tab-head img{width:18px;height:18px}.tab-head b{color:var(--ink);font-size:13px;margin-left:2px}
+.tab-stack{display:flex;flex-direction:column;max-width:112px;width:100%;justify-self:center}
+.tab-stack .zoomable{position:relative;width:100%;aspect-ratio:3/4;padding:0;border:0;background:none;border-radius:6px;cursor:zoom-in;line-height:0;transition:transform .12s}
+.tab-stack .zoomable+.zoomable{margin-top:-96%}
+.tab-stack .zoomable .face{width:100%;height:100%;object-fit:contain}
+.tab-stack .zoomable:hover,.tab-stack .zoomable:focus-visible{transform:translateY(-6px);z-index:2}
+.tab-empty{display:block;width:100%;aspect-ratio:3/1.4;border:1px dashed rgba(96,76,52,.35);border-radius:6px;background:rgba(120,95,60,.04)}
+.hand-pair{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.hand-pair section{display:grid;gap:8px;min-width:0}
+.res-row,.noble-row{display:flex;gap:8px;flex-wrap:wrap}
+.res-row>*{width:78px;aspect-ratio:3/4;flex:none}
+.res-row .zoomable,.noble-row .zoomable{padding:0;border:0;background:none;line-height:0;cursor:zoom-in;border-radius:6px}
+.res-row .zoomable .face,.res-row .hidden-res .face{width:100%;height:100%;object-fit:contain}
+.res-row .hidden-res{max-width:none;padding:0;box-shadow:none}
+.res-empty{display:grid;place-items:center;border:1px dashed rgba(96,76,52,.4);border-radius:6px;color:var(--muted);font-size:11.5px;background:rgba(120,95,60,.04)}
+.res-empty.wide{width:auto;aspect-ratio:auto;padding:14px 16px}
+.noble-row .zoomable{width:76px}
+.noble-row .zoomable .face{width:100%;height:auto}
+@media(max-width:560px){
+ .hand-head{padding:8px 8px 8px 14px}.hand-who strong{font-size:18px}.hand-score b{font-size:19px}
+ .hand-body{padding:10px 12px 14px}
+ .sum-label{width:100%}
+ .sum-item{padding:1px 6px 1px 2px}.sum-item img{width:21px;height:21px}
+ .hand-pair{grid-template-columns:1fr}
+ .res-row>*{width:72px}.noble-row .zoomable{width:68px}
+ .tab-head{font-size:0;gap:2px}.tab-head b{font-size:13px}
+}
