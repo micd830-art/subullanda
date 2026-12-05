@@ -101,7 +101,7 @@ def run(b,w,h,kind):
   R['errors']=errs;ctx.close();return R
 def keyboard(b):
   # keyboard users keep their place: focus stays on the control, moves into dialogs and back to the opener
-  pg=b.new_page(viewport={'width':1366,'height':768});pg.goto(URL);R={}
+  pg=b.new_page(viewport={'width':1366,'height':768});pg.goto(URL+'#local');R={}
   act=lambda:pg.evaluate("(()=>{const a=document.activeElement;return [a.dataset.a||a.tagName,a.dataset.color||a.dataset.id||'',!!a.closest('.dialog')]})()")
   pg.locator('[data-a=setup]').focus();pg.keyboard.press('Enter');pg.wait_for_timeout(150);R['new screen takes focus']=act()[0]!='BODY'
   pg.locator('[data-a=start]').focus();pg.keyboard.press('Enter');pg.wait_for_timeout(300)

@@ -405,3 +405,17 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
  .board{grid-template-columns:minmax(220px,320px) max-content 84px;justify-content:center;column-gap:clamp(16px,2.2vw,32px)}
  .market{max-width:none;width:auto}
 }
+/* v6.0: my hand from my own panel; tap-to-enlarge in the hand view; gold starts a reservation */
+.bonus-button{background:none;border:0;padding:0;border-radius:6px;line-height:0;cursor:zoom-in}
+.bonus-button:not(:disabled):hover{background:rgba(96,76,52,.08)}
+.hand-btn{margin-left:8px;padding:3px 9px;font-size:12px;border-radius:12px;background:var(--card);white-space:nowrap}
+.hand-btn b{font-weight:700;color:var(--seal)}
+.inspect-tip{font-size:12.5px;margin-top:-6px!important}
+.detail-cards .zoomable,.detail-nobles .zoomable{padding:0;background:none;border:0;cursor:zoom-in;line-height:0;transition:transform .12s}
+.detail-cards .zoomable:hover,.detail-nobles .zoomable:hover{transform:translateY(-2px)}
+.detail-nobles .zoomable{width:72px}
+.zoom-actions{display:grid;gap:6px}
+.market.reserving .market-row .card:not(.blank),.market.reserving .deck:not([disabled]){outline:2px dashed var(--seal);outline-offset:3px;animation:reserve-pulse 1.4s ease-in-out infinite}
+@keyframes reserve-pulse{50%{outline-color:rgba(166,61,42,.35)}}
+.reduce .market.reserving .market-row .card,.reduce .market.reserving .deck{animation:none}
+@media(max-width:700px){.hand-btn{margin-left:6px;padding:2px 7px;font-size:11px}}

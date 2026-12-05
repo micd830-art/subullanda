@@ -6,7 +6,7 @@ with sync_playwright() as p:
  for mobile in (False,True):
   pg=b.new_page(viewport={'width':390 if mobile else 1440,'height':844 if mobile else 900},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
   errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
-  pg.set_content((R/'index.html').read_text());pg.locator('[data-a=setup]').click(timeout=5000);pg.locator('[data-a=start]').click();pg.wait_for_timeout(100)
+  pg.set_content((R/'index.html').read_text());pg.evaluate("location.hash='#local'");pg.locator('[data-a=setup]').click(timeout=5000);pg.locator('[data-a=start]').click();pg.wait_for_timeout(100)
   assert pg.locator('.market .dev').count()==12
   assert pg.locator('.opponent').count()==3
   assert pg.locator('.reserve-slots .blank').count()==3

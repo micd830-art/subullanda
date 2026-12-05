@@ -13,7 +13,7 @@ with sync_playwright() as p:
  for w,h in [(320,568),(390,844),(768,1024),(844,390),(1366,768),(1440,900)]:
   page=b.new_page(viewport={'width':w,'height':h},has_touch=w<850)
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(f'http://127.0.0.1:{server.server_port}/')
+  page.goto(f'http://127.0.0.1:{server.server_port}/#local')
   page.locator('[data-a=setup]').click();page.locator('[data-a=start]').click()  # the first seat starts without a hand-off screen
   def check(label):
    page.wait_for_function('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)')
