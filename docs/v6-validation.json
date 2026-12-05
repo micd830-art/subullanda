@@ -3,8 +3,8 @@
  "date": "2026-12-05",
  "unit_tests": {
   "command": "npm test",
-  "tests": 41,
-  "pass": 41,
+  "tests": 44,
+  "pass": 44,
   "fail": 0,
   "leak_seat_views_checked": 26537
  },
@@ -80,5 +80,45 @@
    165,
    220
   ]
+ },
+ "rules_audit": {
+  "games": 70,
+  "positions": 7366,
+  "legal_move_sets_matching_reference": 7366,
+  "corners": {
+   "double": 430,
+   "fewerThan3": 221,
+   "reserveNoGold": 41,
+   "deckReserve": 156,
+   "returns": 703,
+   "nobleChoice": 7,
+   "goldPay": 623,
+   "emptySlot": 608,
+   "full3": 3388
+  }
+ },
+ "ai_behaviour": {
+  "normal_2p": {
+   "rounds": 28.4,
+   "winner_score": 15.8,
+   "nobles_per_game": 0.07
+  },
+  "hard_2p": {
+   "rounds": 27.1,
+   "winner_score": 15.7
+  },
+  "expert_2p": {
+   "rounds": 28.1,
+   "winner_score": 15.8
+  },
+  "hard_4p": {
+   "rounds": 24.8
+  },
+  "returns_with_gold": 0,
+  "noble_weight_experiment": {
+   "normal_300": 0.477,
+   "hard_160": 0.506,
+   "adopted": false
+  }
  }
 }
