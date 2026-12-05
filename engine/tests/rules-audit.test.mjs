@@ -80,3 +80,17 @@ test('a longer game to 18, 19 or 20 points ends only when that target is reached
   for(let k=0;k<3000&&s.phase!=='finished';k++){const id=s.players[s.currentPlayer].id;s=applyCommand(s,id,{expectedVersion:s.version,action:chooseAIAction(viewFor(s,id),g%2?'normal':'hard',{random:r})}).state;if(first===null&&s.finalRound!==null)first=Math.max(...s.players.map(score))}
   assert.equal(s.phase,'finished',`${target} points, ${n} players, game ${g} finished`);assert.ok(first>=target,'the last round starts only at the target');assert.ok(Math.max(...s.players.map(score))>=target)}}
 });
+
+test('several nobles at once: choose one this turn; the rest come at the end of your later turns (one per turn)',()=>{
+ let s=createGame([{id:'a',name:'A'},{id:'b',name:'B'}],{random:rng(7),firstPlayer:0});const [n1]=s.nobles;
+ const need={};for(const k of COLORS)need[k]=Math.max(...s.nobles.slice(0,2).map(n=>noble[n].requirements[k]));
+ for(const k of COLORS)for(let i=0;i<need[k];i++){const l=LEVELS.find(l=>s.decks[l].some(id=>card[id].bonus===k));const id=s.decks[l].find(id=>card[id].bonus===k);s.decks[l].splice(s.decks[l].indexOf(id),1);s.players[0].purchased.push(id)}
+ const act=(id,a)=>{const r=applyCommand(s,id,{expectedVersion:s.version,action:a});assert.ok(r.ok,r.message);s=r.state};
+ const take=()=>legalActions(s).find(x=>x.type==='takeDifferent');const ret=()=>{if(s.phase==='returnTokens')act(s.players[s.currentPlayer].id,legalActions(s)[0])};
+ const eligibleNow=eligible(s,s.players[0]).length;assert.ok(eligibleNow>=2);
+ act('a',take());assert.equal(s.phase,'chooseNoble');act('a',{type:'chooseNoble',nobleId:n1});
+ assert.equal(s.players[0].nobles.length,1,'only one noble this turn');assert.equal(s.players[s.currentPlayer].id,'b');
+ let got=1;while(s.nobles.some(n=>eligible(s,s.players[0]).includes(n))){act('b',take());ret();act('a',take());ret();
+  if(s.phase==='chooseNoble')act('a',{type:'chooseNoble',nobleId:legalActions(s)[0].nobleId});got++;assert.equal(s.players[0].nobles.length,got,'exactly one more noble at the end of each later turn')}
+ assert.equal(s.players[0].nobles.length,eligibleNow);
+});
