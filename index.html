@@ -487,6 +487,9 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 .self-actions{flex-wrap:wrap;row-gap:5px}
 .self-actions button,.return-hint{white-space:nowrap}
 @media(max-width:700px){.ret-chip{padding:2px 6px 2px 2px!important;font-size:12px}.ret-chip img{width:17px;height:17px}}
+/* the player whose turn it is (other than me) gets a purple frame */
+.opponent.current{border-color:#7a4fb0!important;box-shadow:0 0 0 2px #7a4fb0,0 0 16px rgba(122,79,176,.35)!important}
+.opponent.current .player-title>span:first-child{color:#5a3591}
 </style></head><body><div id="app"></div><div id="live" role="status" aria-live="polite" class="sr-only"></div><script type="module">const COLORS = ['white', 'blue', 'green', 'red', 'black'];
 const TOKEN_COLORS = [...COLORS, 'gold'];
 const LEVELS = [1, 2, 3];
@@ -1293,7 +1296,7 @@ function paintScreen(){scheduleAI();root.className=prefs.motion?'':'reduce';if(s
 function notify(t,ms=2000){toast=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast='';document.querySelector('.toast')?.remove()},ms)}
 function sound(kind,scale=1){SFX.play(kind,scale)}
 function reset(){retOrder=[];reserving=false;sel=null;modal=null;picks=tokens();returns=tokens();pay=0}
-function start(ps,mode=setupMode,levels=aiConfig.levels){clearTimeout(aiTimer);aiTimer=0;aiError=false;let a=new Uint32Array(1);crypto.getRandomValues(a);session={state:createGame(ps,{firstPlayer:a[0]%ps.length}),elapsed:0,log:[],mode,timer:aiConfig.timer||0,bots:mode==='solo'?Object.fromEntries(ps.slice(1).map((p,i)=>[p.id,levels[i]||'normal'])):{}};screen='game';clockStart=Date.now();hand=false;reset();resultTab='podium';fast=false;turnStart=0;paused=false;deadline=0;if(!botTurn())startTurnClock();store();scrollTo(0,0);render()}
+function start(ps,mode=setupMode,levels=aiConfig.levels){clearTimeout(aiTimer);aiTimer=0;aiError=false;let a=new Uint32Array(1);crypto.getRandomValues(a);session={state:createGame(ps,{firstPlayer:a[0]%ps.length}),elapsed:0,log:[],mode,timer:aiConfig.timer||0,bots:mode==='solo'?Object.fromEntries(ps.slice(1).map((p,i)=>[p.id,levels[i]||'normal'])):{}};screen='game';clockStart=Date.now();hand=false;reset();resultTab='podium';fast=false;turnStart=0;paused=false;deadline=0;if(!botTurn())startTurnClock();store();{const f=session.state.players[session.state.firstPlayer];notify(f.id===viewerId()&&!local()?'추첨 결과 · 내가 먼저 둡니다':`추첨 결과 · ${f.name}부터 시작`,2400)}scrollTo(0,0);render()}
 function commit(a,fromAI=false,auto=null){globalThis.speechSynthesis?.cancel();
  if(online()){if(botTurn()||screen!=='game')return;pending=true;if(!Online.send({t:'act',a,v:net.view.version})){pending=false;notify('연결이 끊겨 보내지 못했습니다. 다시 연결되면 다시 해 보세요.',3000);sound('invalid')}reset();render();return}
  if(hand||screen!=='game'||(!auto&&botTurn()!==fromAI))return;let old=session.state,seat=old.currentPlayer,r=applyCommand(old,old.players[seat].id,{expectedVersion:old.version,action:a});if(!r.ok){if(fromAI)aiError=true;else sound('invalid');notify(r.message);render();return}session.state=r.state;logEntry(old,r.state,a,seat);describe(old,r.state,a,seat,fromAI?(spectating()&&fast?.35:.75):1,auto);if(!fromAI||modal==='card'||modal==='payment')reset();afterChange(old,r.state);store();render()}
@@ -1347,7 +1350,7 @@ function onNet(m){if(!net)return;
  if(m.t==='snap'){lastSnapAt=Date.now();const r=m.room,old=net.view,oldStatus=net.room?.status;Object.assign(net,{room:r,you:r.you,turnLimit:m.turnLimit||0,deadline:m.left?Date.now()+m.left:0,running:r.running,elapsedFixed:r.elapsed,startAt:Date.now()-r.elapsed});if(m.log)net.log=m.log;
   if(r.status==='lobby'){net.view=null;net.log=null;pending=false;if(screen!=='lobby'){screen='lobby';modal=null;reset()}render();return}
   net.view=m.view;
-  if(screen!=='game'||!old){screen='game';modal=null;reset();resultTab='podium';turnStart=0;pending=false;scrollTo(0,0);if(!botTurn()){turnNotice=true;sound('turn');clearTimeout(turnTimer);turnTimer=setTimeout(()=>{turnNotice=false;document.querySelector('.turn-notice')?.remove()},800)}render();return}
+  if(screen!=='game'||!old){screen='game';modal=null;reset();resultTab='podium';turnStart=0;pending=false;scrollTo(0,0);if(m.view.completedTurns===0&&m.view.round===1){const f=m.view.players.find(x=>x.id===m.view.currentPlayer);notify(f.id===viewerId()?'추첨 결과 · 내가 먼저 둡니다':`추첨 결과 · ${f.name}부터 시작`,2400)}if(!botTurn()){turnNotice=true;sound('turn');clearTimeout(turnTimer);turnTimer=setTimeout(()=>{turnNotice=false;document.querySelector('.turn-notice')?.remove()},800)}render();return}
   if(m.view.version!==old.version){pending=false;if(m.last?.v===m.view.version)describeNet(old,m.view,m.last);afterChange(old,m.view)}else if(oldStatus==='playing'&&r.status!=='playing')afterChange(old,m.view);
   if(botTurn()){picks=tokens();returns=tokens();if(modal==='payment')modal=null}
   render();return}

@@ -487,3 +487,6 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 .self-actions{flex-wrap:wrap;row-gap:5px}
 .self-actions button,.return-hint{white-space:nowrap}
 @media(max-width:700px){.ret-chip{padding:2px 6px 2px 2px!important;font-size:12px}.ret-chip img{width:17px;height:17px}}
+/* the player whose turn it is (other than me) gets a purple frame */
+.opponent.current{border-color:#7a4fb0!important;box-shadow:0 0 0 2px #7a4fb0,0 0 16px rgba(122,79,176,.35)!important}
+.opponent.current .player-title>span:first-child{color:#5a3591}
