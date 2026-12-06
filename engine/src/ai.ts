@@ -9,7 +9,7 @@ export interface AIOptions {random?:()=>number; samples?:number; horizon?:number
 //  mistakes  among the best few moves, P(move i) ∝ e^(score_i / temp)  (the many-option form of the logistic curve:
 //            with two moves P(runner-up) = 1/(1+e^(gap/temp))). Close calls are often confused, clear ones almost never.
 // Stronger levels notice smaller threats and slip less; every level is more careful when the stakes are high.
-export const PROFILE={easy:{b0:-3,temp:0},normal:{b0:-1.5,temp:.8},hard:{b0:0,temp:2},expert:{b0:1.5,temp:0}} as const;
+export const PROFILE={easy:{b0:-3.5,temp:0,buy:.8},normal:{b0:-2,temp:1.5,buy:0},hard:{b0:-.8,temp:3,buy:0},expert:{b0:.3,temp:1.5,buy:0}} as const;
 const BLOCK_SLOPE=1.2;
 const sig=(x:number)=>1/(1+Math.exp(-x));
 type Profile={b0:number;temp:number;rng:()=>number};
@@ -49,9 +49,9 @@ export function sampleState(v:AIView,rng:()=>number):State{const known=new Set([
 function potential(s:State,p:Player){const b=bonuses(p),t=p.tokens;const ids=[...LEVELS.flatMap(l=>s.market[l].filter((x):x is string=>x!==null)),...p.reserved.map(r=>r.cardId)];const vals=ids.map(id=>{const c=card(id),d=COLORS.map(k=>Math.max(0,c.cost[k]-b[k]-t[k]));const n=Math.max(Math.max(0,sum(d)-t.gold)/2.7,(Math.max(...d)-t.gold)/1.65,0);return (c.prestige*1.6+.9)/(1+n);}).sort((x,y)=>y-x);let nob=0;for(const n of s.nobles){const req=noble(n).requirements;const miss=sum(COLORS.map(k=>Math.max(0,req[k]-b[k])));nob=Math.max(nob,3/Math.pow(1+miss,1.3));}return (vals[0]??0)*.9+(vals[1]??0)*.45+(vals[2]??0)*.225+nob*.55;}
 // Position score after a rollout: points and material, plus own potential minus the most dangerous opponent's.
 function evaluate(s:State,id:string){const p=s.players.find(p=>p.id===id)!;if(s.phase==='finished')return s.winners.includes(id)?(s.winners.length===1?60:35):-60;const out=s.resigned??[];const others=s.players.filter(q=>q.id!==id&&!out.includes(q.id));const max=Math.max(...others.map(score));let threat=-Infinity,tp=0;for(const q of others){const pq=potential(s,q),x=score(q)*2.6+pq;if(x>threat){threat=x;tp=pq;}}return score(p)*2.6-max*1.55+Math.min(p.purchased.length,12)*.65+total(p.tokens)*.24+p.tokens.gold*.28-p.reserved.length*.12+potential(s,p)-tp*.35;}
-// Search size per level, measured in self-play. 2p: hard beats normal 68%, expert beats hard 61%.
+// Search size per level (lighter since the v6.0 balance patches); measured ladder 2p: normal>easy 85%, hard>normal 62%, expert>hard 68%.
 // 4p (25% = equal): one hard among three normal wins 48%; one expert among three hard wins 31% (a shorter look-ahead suits 3-4 players).
-export const SEARCH_PLAN={hard:{topK:4,samples:3,horizon:2,blend:.8},expert:{topK:4,samples:5,horizon:4,blend:.5},expertMulti:{topK:5,samples:5,horizon:3,blend:.6}} as const;
+export const SEARCH_PLAN={hard:{topK:4,samples:2,horizon:2,blend:.8},expert:{topK:4,samples:3,horizon:3,blend:.6},expertMulti:{topK:4,samples:3,horizon:2,blend:.7}} as const;
 export interface AISearch {version:number;me:string;v:AIView;rng:()=>number;prof:Profile;cands:{a:Action;s:number}[];sum:number[];n:number[];samples:number;horizon:number;blend:number;i:number;j:number;base:State|null;x:State|null;stop:number;moves:number;steps:number}
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,Math.floor(x)));
 function guard(v:AIView){if(!v.currentPlayer||!v.legalActions.length)throw new Error('AI requires its own active-player view');const p=v.players.find(p=>p.id===v.currentPlayer)!;if(p.reserved.some(r=>r.cardId===null)||v.players.some(q=>q.id!==p.id&&q.reserved.some(r=>r.cardId!==null)))throw new Error('AI view privacy violation');}
@@ -67,7 +67,7 @@ export function searchPick(q:AISearch):Action{const sc=q.cands.map((c,j)=>({j,s:
 export function chooseAIAction(v:AIView,difficulty:Difficulty,options:AIOptions={}):Action{guard(v);const rng=options.random??Math.random;const prof=profileOf(difficulty,options,rng);
  if(difficulty==='easy'){const a=v.legalActions;
   if(v.phase==='action'){const me=v.players.find(p=>p.id===v.currentPlayer)!,enemies=v.players.filter(q=>q.id!==me.id&&!q.resigned);let top:{a:Action;z:number}|null=null;for(const x of a)if(x.type==='buy'||x.type==='reserveMarket'){const z=threat(v,enemies,x.cardId,v.target??15).z+(x.type==='buy'?.01:0);if(z>0&&(!top||z>top.z))top={a:x,z}}if(top&&rng()<sig(prof.b0+BLOCK_SLOPE*top.z))return top.a;}
-  const buys=a.filter(x=>x.type==='buy');const take=a.filter(x=>x.type==='takeDifferent'||x.type==='takeDouble');const pool=buys.length&&rng()<.85?buys:take.length&&rng()<.88?take:a;return pool[Math.floor(rng()*pool.length)];}
+  const buys=a.filter(x=>x.type==='buy');const take=a.filter(x=>x.type==='takeDifferent'||x.type==='takeDouble');const pool=buys.length&&rng()<PROFILE.easy.buy?buys:take.length&&rng()<.88?take:a;return pool[Math.floor(rng()*pool.length)];}
  const q=searchStart(v,difficulty,{...options,random:rng});if(q){searchStep(q);return searchPick(q);}
  const hard=difficulty!=='normal',list=ranked(v,hard,prof);let pick=list[0];
  if(v.phase==='action')pick=slip(list,prof.temp,rng);

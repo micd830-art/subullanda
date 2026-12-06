@@ -5,7 +5,7 @@ import { viewFor, simulate, assertInvariants, bonuses, score, total, paymentOpti
 //  mistakes  among the best few moves, P(move i) ∝ e^(score_i / temp)  (the many-option form of the logistic curve:
 //            with two moves P(runner-up) = 1/(1+e^(gap/temp))). Close calls are often confused, clear ones almost never.
 // Stronger levels notice smaller threats and slip less; every level is more careful when the stakes are high.
-export const PROFILE = { easy: { b0: -3, temp: 0 }, normal: { b0: -1.5, temp: .8 }, hard: { b0: 0, temp: 2 }, expert: { b0: 1.5, temp: 0 } };
+export const PROFILE = { easy: { b0: -3.5, temp: 0, buy: .8 }, normal: { b0: -2, temp: 1.5, buy: 0 }, hard: { b0: -.8, temp: 3, buy: 0 }, expert: { b0: .3, temp: 1.5, buy: 0 } };
 const BLOCK_SLOPE = 1.2;
 const sig = (x) => 1 / (1 + Math.exp(-x));
 function profileOf(d, o, rng) { const b = PROFILE[d]; return { b0: o.b0 ?? b.b0, temp: o.temp ?? b.temp, rng }; }
@@ -141,9 +141,9 @@ function evaluate(s, id) { const p = s.players.find(p => p.id === id); if (s.pha
         tp = pq;
     }
 } return score(p) * 2.6 - max * 1.55 + Math.min(p.purchased.length, 12) * .65 + total(p.tokens) * .24 + p.tokens.gold * .28 - p.reserved.length * .12 + potential(s, p) - tp * .35; }
-// Search size per level, measured in self-play. 2p: hard beats normal 68%, expert beats hard 61%.
+// Search size per level (lighter since the v6.0 balance patches); measured ladder 2p: normal>easy 85%, hard>normal 62%, expert>hard 68%.
 // 4p (25% = equal): one hard among three normal wins 48%; one expert among three hard wins 31% (a shorter look-ahead suits 3-4 players).
-export const SEARCH_PLAN = { hard: { topK: 4, samples: 3, horizon: 2, blend: .8 }, expert: { topK: 4, samples: 5, horizon: 4, blend: .5 }, expertMulti: { topK: 5, samples: 5, horizon: 3, blend: .6 } };
+export const SEARCH_PLAN = { hard: { topK: 4, samples: 2, horizon: 2, blend: .8 }, expert: { topK: 4, samples: 3, horizon: 3, blend: .6 }, expertMulti: { topK: 4, samples: 3, horizon: 2, blend: .7 } };
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(x)));
 function guard(v) { if (!v.currentPlayer || !v.legalActions.length)
     throw new Error('AI requires its own active-player view'); const p = v.players.find(p => p.id === v.currentPlayer); if (p.reserved.some(r => r.cardId === null) || v.players.some(q => q.id !== p.id && q.reserved.some(r => r.cardId !== null)))
@@ -210,7 +210,7 @@ export function chooseAIAction(v, difficulty, options = {}) {
         }
         const buys = a.filter(x => x.type === 'buy');
         const take = a.filter(x => x.type === 'takeDifferent' || x.type === 'takeDouble');
-        const pool = buys.length && rng() < .85 ? buys : take.length && rng() < .88 ? take : a;
+        const pool = buys.length && rng() < PROFILE.easy.buy ? buys : take.length && rng() < .88 ? take : a;
         return pool[Math.floor(rng() * pool.length)];
     }
     const q = searchStart(v, difficulty, { ...options, random: rng });
