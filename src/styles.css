@@ -612,3 +612,16 @@ html:not([data-ui="m"]) .req-chips{padding:max(1px,1cqw);border-radius:4px;backg
  html[data-fold] .reserve-slots .card{--face-height:clamp(62px,calc(var(--fit-face,140px)*.74),170px)}
 }
 
+/* PC and tablets held sideways: my goods and reserved cards as large as the page allows (fitBoard sets --self-coin) */
+html[data-selffit] .self-resources{max-width:none;--coin:var(--self-coin);--bonus:calc(var(--self-coin)*.84)}
+html[data-selffit] .reserve-slots{max-width:480px}
+html[data-selffit] .reserve-slots .card{--face-height:calc(var(--self-coin)*2.35)}
+/* PC: the players' counts move up beside the score, so the opponents' column is shorter and my panel can grow */
+html[data-selffit] .opponent{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title stats' 'grid grid';align-items:center;column-gap:10px}
+html[data-selffit] .opponent .player-title{grid-area:title}html[data-selffit] .opponent .stack-grid{grid-area:grid}html[data-selffit] .opponent .pstats{grid-area:stats;gap:9px}
+/* Hall of Fame places: 1st gold, 2nd silver, 3rd bronze */
+.hall-no small{font-size:.62em;margin-left:1px}
+.hall-list li.hall-gold{background:linear-gradient(135deg,#fbefc4,#efd47e 55%,#f8e6a6);border-color:#b8913a;box-shadow:0 0 0 1px rgba(184,145,58,.45)}
+.hall-list li.hall-silver{background:linear-gradient(135deg,#f6f7f8,#d6dade 55%,#eef0f2);border-color:#9aa1a8;box-shadow:0 0 0 1px rgba(154,161,168,.45)}
+.hall-list li.hall-bronze{background:linear-gradient(135deg,#f6e3d2,#ddb08a 55%,#f0d6bf);border-color:#a8703f;box-shadow:0 0 0 1px rgba(168,112,63,.45)}
+.hall-list li.hall-gold .hall-no{color:#7a5608}.hall-list li.hall-silver .hall-no{color:#5c636a}.hall-list li.hall-bronze .hall-no{color:#7a4a22}
