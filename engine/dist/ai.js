@@ -6,12 +6,15 @@ import { viewFor, simulate, assertInvariants, bonuses, score, total, paymentOpti
 //            with two moves P(runner-up) = 1/(1+e^(gap/temp))). Close calls are often confused, clear ones almost never.
 // Stronger levels notice smaller threats and slip less; every level is more careful when the stakes are high.
 // v6.0 third pass: the former 'normal' is now 'hard', the former 'hard' is now 'expert'; easy and normal are new, much gentler levels.
-export const PROFILE = { easy: { b0: -4.5, temp: 0, buy: .6 }, normal: { b0: -3, temp: 10, buy: 0 }, hard: { b0: -2, temp: 1.5, buy: 0 }, expert: { b0: -.8, temp: 3, buy: 0 } };
+// v6.0 fourth pass: easy, normal and hard lowered a lot (wider confusion, some aimless moves); expert unchanged.
+// v6.0 fifth pass: normal lowered again to sit just above the old easy (half of its moves aimless, wide confusion).
+// top = how many of the best moves can be confused; eps = chance of an aimless move (any legal move).
+export const PROFILE = { easy: { b0: -5, temp: 0, buy: .45, top: 0, eps: 0 }, normal: { b0: -4.5, temp: 16, buy: 0, top: 12, eps: .5 }, hard: { b0: -2.5, temp: 6, buy: 0, top: 6, eps: .1 }, expert: { b0: -.8, temp: 3, buy: 0, top: 4, eps: 0 } };
 const BLOCK_SLOPE = 1.2;
 const sig = (x) => 1 / (1 + Math.exp(-x));
-function profileOf(d, o, rng) { const b = PROFILE[d]; return { b0: o.b0 ?? b.b0, temp: o.temp ?? b.temp, rng }; }
+function profileOf(d, o, rng) { const b = PROFILE[d]; return { b0: o.b0 ?? b.b0, temp: o.temp ?? b.temp, top: o.top ?? b.top, eps: o.eps ?? b.eps, rng }; }
 // Softmax pick over the top moves (sorted best first); temp 0 always takes the best.
-function slip(xs, temp, rng) { const top = xs.filter(x => Number.isFinite(x.s)).slice(0, 4); if (temp <= 0 || top.length < 2)
+function slip(xs, temp, rng, n = 4) { const top = xs.filter(x => Number.isFinite(x.s)).slice(0, n); if (temp <= 0 || top.length < 2)
     return xs[0]; const w = top.map(x => Math.exp((x.s - top[0].s) / temp)), t = sum(w); let r = rng() * t; for (let i = 0; i < top.length; i++) {
     r -= w[i];
     if (r <= 0)
@@ -221,7 +224,9 @@ export function chooseAIAction(v, difficulty, options = {}) {
     }
     const hard = difficulty === 'expert', list = ranked(v, hard, prof);
     let pick = list[0];
-    if (v.phase === 'action')
-        pick = slip(list, prof.temp, rng);
+    if (v.phase === 'action') {
+        const real = list.filter(x => x.a.type !== 'pass');
+        pick = prof.eps > 0 && real.length > 1 && rng() < prof.eps ? real[Math.floor(rng() * real.length)] : slip(list, prof.temp, rng, prof.top || 4);
+    }
     return improvePayment(v, pick.a, hard);
 }

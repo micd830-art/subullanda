@@ -492,3 +492,18 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 .opponent.current .player-title>span:first-child{color:#5a3591}
 .goal-chip{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--muted);white-space:nowrap}
 @media(max-width:700px){.goal-chip{font-size:10.5px;padding:1px 6px}}
+/* Hall of Fame (명예의 전당) */
+.hall-btn{background:linear-gradient(#f6e7b8,#e9cf82);border-color:#b8913a;color:#5a3f0c;font-weight:700}
+.hall-btn:not(:disabled):hover{background:linear-gradient(#f9edc6,#efd690)}
+.hall-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.hall-list li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'no main' 'no meta';column-gap:12px;row-gap:2px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--paper-hi)}
+.hall-list li:first-child{border-color:#b8913a;box-shadow:0 0 0 1px rgba(184,145,58,.35)}
+.hall-no{grid-area:no;font-family:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;font-weight:700;color:#8a6414;min-width:44px;text-align:center}
+.hall-main{grid-area:main;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.hall-main b{font-size:16px}.hall-main span{font-size:13px;color:var(--muted)}
+.hall-list small{grid-area:meta;font-size:12px;color:var(--muted)}
+.hall-empty{text-align:center;color:var(--muted);padding:22px 8px;line-height:1.7}
+.hall-note{font-size:12px;text-align:center}
+.hall-win{display:grid;gap:7px;justify-items:center;margin:6px 0 2px;padding:12px 14px;border:2px solid #b8913a;border-radius:8px;background:linear-gradient(rgba(246,231,184,.55),rgba(246,231,184,.25));text-align:center}
+.hall-win strong{font-family:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;font-size:18px;color:#6b4a0e}
+.hall-win span{font-size:13px;color:var(--muted)}
+.hall-win .join-row{width:min(100%,340px)}.hall-win .join-row input{letter-spacing:0;text-transform:none;font-weight:600}

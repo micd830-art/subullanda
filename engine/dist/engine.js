@@ -264,6 +264,14 @@ catch (e) {
 } }
 // AI search only: the same rule checks as applyCommand on an already valid state, without the full invariant audit (about 2x faster per simulated move).
 export function simulate(state, actorId, action) { requireRule(state.phase !== 'finished', 'FINISHED', '게임이 종료되었습니다.'); requireRule(active(state).id === actorId, 'NOT_YOUR_TURN', '현재 차례의 플레이어가 아닙니다.'); const s = structuredClone(state); runAction(s, action); s.version++; return s; }
+// Replays a whole game from its first position: every move is rule-checked; one clone and one invariant audit keep it cheap
+// enough for a server request (used to check a submitted Hall of Fame game).
+export function replay(start, moves) { const s = structuredClone(start); for (const m of moves) {
+    requireRule(s.phase !== 'finished', 'FINISHED', '게임이 종료되었습니다.');
+    requireRule(m !== null && typeof m === 'object' && m.p === s.currentPlayer, 'NOT_YOUR_TURN', '차례가 맞지 않습니다.');
+    runAction(s, m.a);
+    s.version++;
+} assertInvariants(s); return s; }
 export function viewFor(s, viewerId) { return { schema: s.schema, version: s.version, target: targetOf(s), phase: s.phase, round: s.round, completedTurns: s.completedTurns, firstPlayer: s.players[s.firstPlayer].id, currentPlayer: s.phase === 'finished' ? null : active(s).id, finalRound: s.finalRound, winners: [...s.winners], resigned: [...resignedIds(s)], bank: { ...s.bank }, market: structuredClone(s.market), deckCounts: Object.fromEntries(LEVELS.map(l => [l, s.decks[l].length])), nobles: [...s.nobles], players: s.players.map(p => ({ id: p.id, name: p.name, tokens: { ...p.tokens }, purchased: [...p.purchased], reserved: p.reserved.map(r => ({ level: card(r.cardId).level, source: r.source, cardId: p.id === viewerId ? r.cardId : null })), nobles: [...p.nobles], bonuses: bonuses(p), score: score(p), resigned: resignedIds(s).includes(p.id) })), legalActions: s.phase !== 'finished' && viewerId === active(s).id ? legalActions(s) : [] }; }
 // Invariants check engine output and trusted storage restores; never accept client-supplied State.
 export function assertInvariants(s) {

@@ -9,32 +9,44 @@ export interface AIOptions {
     blend?: number;
     b0?: number;
     temp?: number;
+    top?: number;
+    eps?: number;
 }
 export declare const PROFILE: {
     readonly easy: {
-        readonly b0: -4.5;
+        readonly b0: -5;
         readonly temp: 0;
-        readonly buy: 0.6;
+        readonly buy: 0.45;
+        readonly top: 0;
+        readonly eps: 0;
     };
     readonly normal: {
-        readonly b0: -3;
-        readonly temp: 10;
+        readonly b0: -4.5;
+        readonly temp: 16;
         readonly buy: 0;
+        readonly top: 12;
+        readonly eps: 0.5;
     };
     readonly hard: {
-        readonly b0: -2;
-        readonly temp: 1.5;
+        readonly b0: -2.5;
+        readonly temp: 6;
         readonly buy: 0;
+        readonly top: 6;
+        readonly eps: 0.1;
     };
     readonly expert: {
         readonly b0: -0.8;
         readonly temp: 3;
         readonly buy: 0;
+        readonly top: 4;
+        readonly eps: 0;
     };
 };
 type Profile = {
     b0: number;
     temp: number;
+    top: number;
+    eps: number;
     rng: () => number;
 };
 export declare function sampleState(v: AIView, rng: () => number): State;

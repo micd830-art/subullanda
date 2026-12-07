@@ -34,7 +34,7 @@ export function snapshot(r,seat,online,now){
  return {t:'snap',
   room:{code:r.code,status:r.status,host:r.host,you:seat,settings:r.settings,reason:r.reason||'',
    seats:r.seats.map((s,i)=>({name:s.name,ai:s.ai||null,left:!!s.left,online:!s.ai&&!s.left&&online(i)})),
-   elapsed:r.startedAt?((r.endedAt||now)-r.startedAt):0,running:r.status==='playing'},
+   elapsed:r.startedAt?((r.endedAt||now)-r.startedAt):0,running:r.status==='playing',hall:r.hall??[]},
   view:g?viewFor(g,g.players[seat]?.id??null):null,
   left:r.status==='playing'&&r.deadline?Math.max(0,r.deadline-now):0,
   turnLimit:r.settings.timer*1000,

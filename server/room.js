@@ -1,7 +1,8 @@
 // One room = one Durable Object. It owns the real game state, seats, AI turns, the turn clock and the chat.
 // Clients only ever receive viewFor(state, theirSeat): no deck order and no other player's reserved card ids.
 import {DurableObject} from 'cloudflare:workers';
-import {createGame,applyCommand,viewFor,assertInvariants,chooseAIAction,searchStart,searchStep,searchPick} from '../engine/dist/index.js';
+import {createGame,applyCommand,viewFor,assertInvariants,chooseAIAction,searchStart,searchStep,searchPick,score as scoreOf,standings} from '../engine/dist/index.js';
+import {hallLimit} from './hallcheck.js';
 import {cleanSettings,cleanAction,snapshot,clip} from './protocol.js';
 import {logEntryOf} from '../src/record.js';
 
@@ -129,7 +130,7 @@ export class Room extends DurableObject{
   const players=r.seats.map((s,i)=>({id:'p'+i,name:s.name}));
   r.g=createGame(players,{target:r.settings.target??15,firstPlayer:crypto.getRandomValues(new Uint32Array(1))[0]%players.length});
   assertInvariants(r.g);
-  Object.assign(r,{status:'playing',startedAt:now,endedAt:0,log:[],last:null,turnKey:'',deadline:0,reason:'',touched:now});
+  Object.assign(r,{status:'playing',startedAt:now,endedAt:0,log:[],last:null,turnKey:'',deadline:0,reason:'',hall:[],touched:now});
   for(const s of r.seats)s.offAt=0;
   this.search=null;await this.schedule();this.broadcast();
  }
@@ -138,7 +139,7 @@ export class Room extends DurableObject{
   const moved=new Set(keep.filter((x,j)=>x.i!==j).map(x=>x.i));
   r.host=Math.max(0,keep.findIndex(x=>x.i===r.host));
   r.seats=keep.map(x=>({...x.s,offAt:0}));
-  Object.assign(r,{status:'lobby',g:null,log:[],last:null,deadline:0,turnKey:'',startedAt:0,endedAt:0,reason:'',touched:Date.now()});
+  Object.assign(r,{status:'lobby',g:null,log:[],last:null,deadline:0,turnKey:'',startedAt:0,endedAt:0,reason:'',hall:[],touched:Date.now()});
   r.settings=cleanSettings(r.settings,r.seats.length);
   r.chatEpoch++;this.ctx.storage.sql.exec('DELETE FROM chat');
   for(const w of this.sockets()){const at=w.deserializeAttachment();if(at&&moved.has(at.seat))try{w.close(4000,'reseat')}catch{}}
@@ -175,9 +176,14 @@ export class Room extends DurableObject{
   if(!res.ok)throw new Error(res.message);
   r.log.push(logEntryOf(g0,res.state,a,seat,now-r.startedAt,now-r.turnAt));
   r.g=res.state;r.last={seat,a,v:res.state.version,auto};r.touched=now;
-  if(res.state.phase==='finished'){r.status='finished';r.endedAt=now;r.deadline=0}
+  if(res.state.phase==='finished'){r.status='finished';r.endedAt=now;r.deadline=0;await this.recordHall()}
   this.search=null;await this.schedule();this.broadcast();
  }
+ // Hall of Fame: in a finished game where every AI seat is expert, each person in 1st place (top three with 4 players) is recorded.
+ async recordHall(){const r=this.room,g=r.g;r.hall=[];const ai=r.seats.filter(s=>s.ai);if(!ai.length||ai.some(s=>s.ai!=='expert')||!this.env.HALL)return;
+  const st=standings(g),limit=hallLimit(g.players.length);
+  for(const x of st){const i=+x.id.slice(1),s=r.seats[i];if(!s||s.ai||s.left||x.resigned||x.rank>limit)continue;const p=g.players[i];
+   try{await this.env.HALL.get(this.env.HALL.idFromName('global')).fetch('https://hall/add',{method:'POST',body:JSON.stringify({name:s.name,mode:'online',players:g.players.length,target:g.target??15,score:scoreOf(p),rank:x.rank,rounds:g.round,ms:r.endedAt-r.startedAt,shared:st.filter(y=>y.rank===x.rank).length>1})});r.hall.push(i)}catch{}}}
  async schedule(){
   const r=this.room,now=Date.now();if(!r)return;
   if(r.status!=='playing'){this.search=null;await this.save();await this.ctx.storage.setAlarm((r.touched||now)+IDLE);return}

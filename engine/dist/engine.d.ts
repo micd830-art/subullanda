@@ -107,6 +107,10 @@ export declare function standings(s: {
 }): Standing[];
 export declare function applyCommand(state: State, actorId: string, raw: unknown): Result;
 export declare function simulate(state: State, actorId: string, action: Action): State;
+export declare function replay(start: State, moves: readonly {
+    p: number;
+    a: Action;
+}[]): State;
 export declare function viewFor(s: State, viewerId: string | null): {
     schema: 1;
     version: number;

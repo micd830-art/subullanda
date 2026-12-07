@@ -3,20 +3,23 @@ import {viewFor,simulate,assertInvariants,bonuses,score,total,paymentOptions,typ
 export type Difficulty='easy'|'normal'|'hard'|'expert';
 export type AIView=ReturnType<typeof viewFor>;
 type VP=AIView['players'][number];
-export interface AIOptions {random?:()=>number; samples?:number; horizon?:number; topK?:number; blend?:number; b0?:number; temp?:number}
+export interface AIOptions {random?:()=>number; samples?:number; horizon?:number; topK?:number; blend?:number; b0?:number; temp?:number; top?:number; eps?:number}
 // Human-like play per level, both as logistic curves:
 //  blocking  P(notice an opponent's threat on a card) = 1/(1+e^-(b0 + 1.2*z)), z = threat (points, reaching the target, completing a noble, how soon they can buy it)
 //  mistakes  among the best few moves, P(move i) ∝ e^(score_i / temp)  (the many-option form of the logistic curve:
 //            with two moves P(runner-up) = 1/(1+e^(gap/temp))). Close calls are often confused, clear ones almost never.
 // Stronger levels notice smaller threats and slip less; every level is more careful when the stakes are high.
 // v6.0 third pass: the former 'normal' is now 'hard', the former 'hard' is now 'expert'; easy and normal are new, much gentler levels.
-export const PROFILE={easy:{b0:-4.5,temp:0,buy:.6},normal:{b0:-3,temp:10,buy:0},hard:{b0:-2,temp:1.5,buy:0},expert:{b0:-.8,temp:3,buy:0}} as const;
+// v6.0 fourth pass: easy, normal and hard lowered a lot (wider confusion, some aimless moves); expert unchanged.
+// v6.0 fifth pass: normal lowered again to sit just above the old easy (half of its moves aimless, wide confusion).
+// top = how many of the best moves can be confused; eps = chance of an aimless move (any legal move).
+export const PROFILE={easy:{b0:-5,temp:0,buy:.45,top:0,eps:0},normal:{b0:-4.5,temp:16,buy:0,top:12,eps:.5},hard:{b0:-2.5,temp:6,buy:0,top:6,eps:.1},expert:{b0:-.8,temp:3,buy:0,top:4,eps:0}} as const;
 const BLOCK_SLOPE=1.2;
 const sig=(x:number)=>1/(1+Math.exp(-x));
-type Profile={b0:number;temp:number;rng:()=>number};
-function profileOf(d:Difficulty,o:AIOptions,rng:()=>number):Profile{const b=PROFILE[d];return {b0:o.b0??b.b0,temp:o.temp??b.temp,rng}}
+type Profile={b0:number;temp:number;top:number;eps:number;rng:()=>number};
+function profileOf(d:Difficulty,o:AIOptions,rng:()=>number):Profile{const b=PROFILE[d];return {b0:o.b0??b.b0,temp:o.temp??b.temp,top:o.top??b.top,eps:o.eps??b.eps,rng}}
 // Softmax pick over the top moves (sorted best first); temp 0 always takes the best.
-function slip<T extends {s:number}>(xs:T[],temp:number,rng:()=>number):T{const top=xs.filter(x=>Number.isFinite(x.s)).slice(0,4);if(temp<=0||top.length<2)return xs[0];const w=top.map(x=>Math.exp((x.s-top[0].s)/temp)),t=sum(w);let r=rng()*t;for(let i=0;i<top.length;i++){r-=w[i];if(r<=0)return top[i]}return top[0]}
+function slip<T extends {s:number}>(xs:T[],temp:number,rng:()=>number,n=4):T{const top=xs.filter(x=>Number.isFinite(x.s)).slice(0,n);if(temp<=0||top.length<2)return xs[0];const w=top.map(x=>Math.exp((x.s-top[0].s)/temp)),t=sum(w);let r=rng()*t;for(let i=0;i<top.length;i++){r-=w[i];if(r<=0)return top[i]}return top[0]}
 // How dangerous it is to leave this card to the most threatening opponent: z feeds the logistic curve, m is the blocking value in move-score units.
 function threat(v:AIView,enemies:VP[],id:string,goal:number){const c=card(id);let z=0,m=0;for(const q of enemies){const soon=distance(q,id)===0?1:turns(q,id)<=1?.55:0;if(!soon)continue;const ng=nobleGain(v,q,id)===3?1:0,reach=q.score+c.prestige+ng*3>=goal?1:0;const zq=soon*(c.prestige*.45+reach*2.2+ng*1.2),mq=soon*(c.prestige*.32+reach*2+ng*.9);if(zq>z){z=zq;m=mq}}return {z,m};}
 const sum=(a:number[])=>a.reduce((x,y)=>x+y,0);
@@ -71,7 +74,7 @@ export function chooseAIAction(v:AIView,difficulty:Difficulty,options:AIOptions=
   const buys=a.filter(x=>x.type==='buy');const take=a.filter(x=>x.type==='takeDifferent'||x.type==='takeDouble');const pool=buys.length&&rng()<PROFILE.easy.buy?buys:take.length&&rng()<.88?take:a;return pool[Math.floor(rng()*pool.length)];}
  const q=searchStart(v,difficulty,{...options,random:rng});if(q){searchStep(q);return searchPick(q);}
  const hard=difficulty==='expert',list=ranked(v,hard,prof);let pick=list[0];
- if(v.phase==='action')pick=slip(list,prof.temp,rng);
+ if(v.phase==='action'){const real=list.filter(x=>x.a.type!=='pass');pick=prof.eps>0&&real.length>1&&rng()<prof.eps?real[Math.floor(rng()*real.length)]:slip(list,prof.temp,rng,prof.top||4)}
  return improvePayment(v,pick.a,hard);
 }
 
