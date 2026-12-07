@@ -856,7 +856,8 @@ function assertInvariants(s) {
 //  mistakes  among the best few moves, P(move i) ∝ e^(score_i / temp)  (the many-option form of the logistic curve:
 //            with two moves P(runner-up) = 1/(1+e^(gap/temp))). Close calls are often confused, clear ones almost never.
 // Stronger levels notice smaller threats and slip less; every level is more careful when the stakes are high.
-const PROFILE = { easy: { b0: -3.5, temp: 0, buy: .8 }, normal: { b0: -2, temp: 1.5, buy: 0 }, hard: { b0: -.8, temp: 3, buy: 0 }, expert: { b0: .3, temp: 1.5, buy: 0 } };
+// v6.0 third pass: the former 'normal' is now 'hard', the former 'hard' is now 'expert'; easy and normal are new, much gentler levels.
+const PROFILE = { easy: { b0: -4.5, temp: 0, buy: .6 }, normal: { b0: -3, temp: 10, buy: 0 }, hard: { b0: -2, temp: 1.5, buy: 0 }, expert: { b0: -.8, temp: 3, buy: 0 } };
 const BLOCK_SLOPE = 1.2;
 const sig = (x) => 1 / (1 + Math.exp(-x));
 function profileOf(d, o, rng) { const b = PROFILE[d]; return { b0: o.b0 ?? b.b0, temp: o.temp ?? b.temp, rng }; }
@@ -994,16 +995,16 @@ function evaluate(s, id) { const p = s.players.find(p => p.id === id); if (s.pha
 } return score(p) * 2.6 - max * 1.55 + Math.min(p.purchased.length, 12) * .65 + total(p.tokens) * .24 + p.tokens.gold * .28 - p.reserved.length * .12 + potential(s, p) - tp * .35; }
 // Search size per level (lighter since the v6.0 balance patches); measured ladder 2p: normal>easy 85%, hard>normal 62%, expert>hard 68%.
 // 4p (25% = equal): one hard among three normal wins 48%; one expert among three hard wins 31% (a shorter look-ahead suits 3-4 players).
-const SEARCH_PLAN = { hard: { topK: 4, samples: 2, horizon: 2, blend: .8 }, expert: { topK: 4, samples: 3, horizon: 3, blend: .6 }, expertMulti: { topK: 4, samples: 3, horizon: 2, blend: .7 } };
+const SEARCH_PLAN = { expert: { topK: 4, samples: 2, horizon: 2, blend: .8 } };
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(x)));
 function guard(v) { if (!v.currentPlayer || !v.legalActions.length)
     throw new Error('AI requires its own active-player view'); const p = v.players.find(p => p.id === v.currentPlayer); if (p.reserved.some(r => r.cardId === null) || v.players.some(q => q.id !== p.id && q.reserved.some(r => r.cardId !== null)))
     throw new Error('AI view privacy violation'); }
 // Monte Carlo search over the top candidates: hidden cards are re-dealt from the public view for every sample (no peeking).
 // Returns null when the level or the moment needs no search (easy/normal, return/noble phase, final round, single option).
-function searchStart(v, difficulty, options = {}) { guard(v); if ((difficulty !== 'hard' && difficulty !== 'expert') || v.phase !== 'action' || v.finalRound !== null)
+function searchStart(v, difficulty, options = {}) { guard(v); if (difficulty !== 'expert' || v.phase !== 'action' || v.finalRound !== null)
     return null; const prof = profileOf(difficulty, options, options.random ?? Math.random); const list = ranked(v, true, prof); if (list.length < 2)
-    return null; const plan = difficulty === 'expert' && v.players.length > 2 ? SEARCH_PLAN.expertMulti : SEARCH_PLAN[difficulty]; const cands = list.slice(0, clamp(options.topK ?? plan.topK, 1, 8)); return { version: v.version, me: v.currentPlayer, v, rng: options.random ?? Math.random, prof, cands, sum: cands.map(() => 0), n: cands.map(() => 0), samples: clamp(options.samples ?? plan.samples, 1, 8), horizon: clamp(options.horizon ?? plan.horizon, 1, 4), blend: options.blend ?? plan.blend, i: 0, j: 0, base: null, x: null, stop: 0, moves: 0, steps: 0 }; }
+    return null; const plan = SEARCH_PLAN.expert; const cands = list.slice(0, clamp(options.topK ?? plan.topK, 1, 8)); return { version: v.version, me: v.currentPlayer, v, rng: options.random ?? Math.random, prof, cands, sum: cands.map(() => 0), n: cands.map(() => 0), samples: clamp(options.samples ?? plan.samples, 1, 8), horizon: clamp(options.horizon ?? plan.horizon, 1, 4), blend: options.blend ?? plan.blend, i: 0, j: 0, base: null, x: null, stop: 0, moves: 0, steps: 0 }; }
 // Runs at most `budget` simulated moves and returns true when every rollout is finished, so one decision can be split across short calls.
 function searchStep(q, budget = Infinity) {
     let used = 0;
@@ -1069,7 +1070,7 @@ function chooseAIAction(v, difficulty, options = {}) {
         searchStep(q);
         return searchPick(q);
     }
-    const hard = difficulty !== 'normal', list = ranked(v, hard, prof);
+    const hard = difficulty === 'expert', list = ranked(v, hard, prof);
     let pick = list[0];
     if (v.phase === 'action')
         pick = slip(list, prof.temp, rng);
@@ -1324,7 +1325,7 @@ function rules(){const g=c=>`<img src="${art('tokens',c)}" alt="" class="rg">`,m
  <section id="r-end" class="rsec"><h3><span>七</span>놀이의 끝과 승부</h3><ul class="dots"><li>누군가 목표 명성(기본 15점) 이상이 되면 <b>마지막 바퀴</b>를 알리오. 처음 둔 이의 바로 앞사람까지 마저 두어 모두가 같은 횟수를 두면 끝나오.</li><li>명성이 가장 높은 이가 이기오. 같으면 <b>산 카드가 적은 이</b>가 이기고, 그마저 같으면 함께 이기오.</li><li>아무도 둘 수 있는 일이 없게 되면 그 바퀴를 마치고 지금의 명성으로 순위를 정하오.</li><li>끝나면 순위와 기록·통계·그래프를 펼쳐 보여 드리오.</li></ul></section>
  <section id="r-resign" class="rsec"><h3><span>八</span>기권과 관전</h3><ul class="dots"><li>설정(⚙)에서 기권할 수 있소. 기권한 이는 <b>회색 관전자</b>가 되어 끝까지 지켜보오.</li><li>가졌던 교역품은 저잣거리로, 예약한 카드는 묶음 맨 아래로 돌아가며, 먼저 기권한 이일수록 순위가 낮소.</li><li>둘이서 놀다 한 사람이 기권하면 상대가 곧바로 이기오.</li></ul></section>
  <section id="r-play" class="rsec"><h3><span>九</span>화면 다루기</h3><ul class="dots"><li>교역품이나 카드를 누르면 고를 수 있고, 끌어다 내 자리에 놓아도 되오. 카드를 누르면 크게 보이고 <b>구매</b>·<b>예약</b>을 고르시오.</li><li>살 수 없는 카드를 고르면 무엇이 얼마나 모자란지 알려 드리오.</li><li>상대 자리나 내 자리의 <b>내 패</b> 단추(보너스 더미)를 누르면 산 카드·예약·귀인을 펼쳐 보고, 한 장씩 눌러 크게 볼 수 있소.</li><li>저잣거리의 <b>금</b>을 누른 뒤 카드나 덱을 누르면(또는 금을 카드 위로 끌어다 놓으면) 그 카드를 예약하고 금 한 닢을 받소.</li><li>싱글플레이에서는 위쪽 <b>멈춤</b> 단추로 잠시 쉴 수 있고, 나갔다가 <b>이어하기</b>로 돌아올 수 있소.</li><li>차례 시간을 정하면 남은 시간이 위쪽 막대로 보이고 마지막 열을 소리 내어 세어 드리오. 시간이 다하면 AI가 대신 두오.</li></ul></section>
- <section id="r-online" class="rsec"><h3><span>十</span>온라인 방과 AI</h3><ul class="dots"><li><b>온라인 방</b>에서 방을 만들고 다섯 글자 코드나 초대 링크를 벗에게 보내시오. 빈자리는 정한 난이도의 AI가 채우오.</li><li>채팅 줄을 누르면 채팅 창이 열리오. 휴대폰에서는 위쪽 <b>채팅</b> 단추를 누르시오.</li><li>잠시 나가도 자리는 남고, 그사이 내 차례가 오면 45초 뒤 AI가 대신 두오. 종료하면 내 자리는 AI가 이어 두오.</li><li>AI는 넷이오. <b>쉬움</b>은 손 가는 대로 두고, <b>보통</b>은 셈이 밝은 장사꾼이며, <b>어려움</b>은 앞날을 여러 갈래로 헤아려 보고, <b>전문가</b>는 더 멀리 더 여러 번 헤아리오.</li></ul></section>
+ <section id="r-online" class="rsec"><h3><span>十</span>온라인 방과 AI</h3><ul class="dots"><li><b>온라인 방</b>에서 방을 만들고 다섯 글자 코드나 초대 링크를 벗에게 보내시오. 빈자리는 정한 난이도의 AI가 채우오.</li><li>채팅 줄을 누르면 채팅 창이 열리오. 휴대폰에서는 위쪽 <b>채팅</b> 단추를 누르시오.</li><li>잠시 나가도 자리는 남고, 그사이 내 차례가 오면 45초 뒤 AI가 대신 두오. 종료하면 내 자리는 AI가 이어 두오.</li><li>AI는 넷이오. <b>쉬움</b>은 손 가는 대로 두고, <b>보통</b>은 셈은 하나 자주 헷갈리며, <b>어려움</b>은 셈이 밝은 장사꾼이고, <b>전문가</b>는 앞날을 몇 갈래로 헤아려 보고 두오.</li></ul></section>
  <div class="rules-foot">${B('close','닫기','primary')}</div>`}
 // Tap-to-enlarge thumbnails for the hand view (anyone's purchased cards, my reserved cards, acquired nobles).
 function zoomThumb(kind,id,label){return B('zoom',`<img class="face" src="${art(kind,id)}" alt="" draggable="false">`,kind==='nobles'?'noble illustrated zoomable':'card dev illustrated zoomable',false,`${attr('kind',kind)} ${attr('id',id)} aria-label="${esc(label)} 크게 보기"`)}
@@ -1373,7 +1374,7 @@ function buy(id){let v=view(),p=actor(v);if(!has(v,'buy',a=>a.cardId===id)){noti
 function reserve(d){commit(d.source==='deck'||d.level&&!d.id?{type:'reserveDeck',level:Number(d.level)}:{type:'reserveMarket',cardId:d.id})}
 root.addEventListener('input',e=>{let t=e.target;if(t.dataset.onlineName!==undefined){myName=t.value;try{localStorage.setItem('subullan-name',JSON.stringify(myName))}catch{}}if(t.dataset.onlineCode!==undefined){const v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);if(v!==t.value)t.value=v;inviteCode=v}if(t.dataset.name!==undefined)names[+t.dataset.name]=t.value;if(t.dataset.aiName!==undefined){aiConfig.names[+t.dataset.aiName]=t.value;saveAIConfig()}if(t.id==='volume'){prefs.volume=+t.value;savePrefs();SFX.set({volume:prefs.volume});clearTimeout(window._vol);window._vol=setTimeout(()=>sound('pick'),120)}});
 function saveAIConfig(){try{localStorage.setItem('joseon-ai-setup',JSON.stringify(aiConfig))}catch{}}
-const pace=()=>spectating()&&fast?110:Math.round(420*(AI_PACE[prefs.aiSpeed]||1));
+const pace=()=>spectating()&&fast?110:Math.round(800*(AI_PACE[prefs.aiSpeed]||1));
 // AI turn in solo play. Hard/expert search runs in ~12 ms slices so a slow phone stays responsive; after 2.5 s the best move so far is played.
 function scheduleAI(){if(aiTimer||aiError||paused||screen!=='game'||!session||online()||!botTurn())return;const id=activeId(),ver=session.state.version,level=session.bots[id]||'normal',due=Date.now()+pace(),t0=Date.now();let q=null,done=true;try{q=searchStart(viewFor(session.state,id),level);done=!q}catch(e){console.error(e)}
  const step=()=>{aiTimer=0;if(screen!=='game'||paused||!session||online())return;if(session.state.version!==ver){scheduleAI();return}if(!botTurn())return;try{if(!done){const until=performance.now()+12;while(!done&&performance.now()<until)done=searchStep(q,6);if(!done&&Date.now()-t0<2500){aiTimer=setTimeout(step,0);return}}const wait=due-Date.now();if(wait>0){aiTimer=setTimeout(step,wait);return}commit(q?searchPick(q):chooseAIAction(viewFor(session.state,id),level),true)}catch(e){console.error(e);aiError=true;notify('AI 진행 오류');render()}};aiTimer=setTimeout(step,0)}

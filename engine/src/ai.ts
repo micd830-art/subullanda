@@ -9,7 +9,8 @@ export interface AIOptions {random?:()=>number; samples?:number; horizon?:number
 //  mistakes  among the best few moves, P(move i) ∝ e^(score_i / temp)  (the many-option form of the logistic curve:
 //            with two moves P(runner-up) = 1/(1+e^(gap/temp))). Close calls are often confused, clear ones almost never.
 // Stronger levels notice smaller threats and slip less; every level is more careful when the stakes are high.
-export const PROFILE={easy:{b0:-3.5,temp:0,buy:.8},normal:{b0:-2,temp:1.5,buy:0},hard:{b0:-.8,temp:3,buy:0},expert:{b0:.3,temp:1.5,buy:0}} as const;
+// v6.0 third pass: the former 'normal' is now 'hard', the former 'hard' is now 'expert'; easy and normal are new, much gentler levels.
+export const PROFILE={easy:{b0:-4.5,temp:0,buy:.6},normal:{b0:-3,temp:10,buy:0},hard:{b0:-2,temp:1.5,buy:0},expert:{b0:-.8,temp:3,buy:0}} as const;
 const BLOCK_SLOPE=1.2;
 const sig=(x:number)=>1/(1+Math.exp(-x));
 type Profile={b0:number;temp:number;rng:()=>number};
@@ -51,13 +52,13 @@ function potential(s:State,p:Player){const b=bonuses(p),t=p.tokens;const ids=[..
 function evaluate(s:State,id:string){const p=s.players.find(p=>p.id===id)!;if(s.phase==='finished')return s.winners.includes(id)?(s.winners.length===1?60:35):-60;const out=s.resigned??[];const others=s.players.filter(q=>q.id!==id&&!out.includes(q.id));const max=Math.max(...others.map(score));let threat=-Infinity,tp=0;for(const q of others){const pq=potential(s,q),x=score(q)*2.6+pq;if(x>threat){threat=x;tp=pq;}}return score(p)*2.6-max*1.55+Math.min(p.purchased.length,12)*.65+total(p.tokens)*.24+p.tokens.gold*.28-p.reserved.length*.12+potential(s,p)-tp*.35;}
 // Search size per level (lighter since the v6.0 balance patches); measured ladder 2p: normal>easy 85%, hard>normal 62%, expert>hard 68%.
 // 4p (25% = equal): one hard among three normal wins 48%; one expert among three hard wins 31% (a shorter look-ahead suits 3-4 players).
-export const SEARCH_PLAN={hard:{topK:4,samples:2,horizon:2,blend:.8},expert:{topK:4,samples:3,horizon:3,blend:.6},expertMulti:{topK:4,samples:3,horizon:2,blend:.7}} as const;
+export const SEARCH_PLAN={expert:{topK:4,samples:2,horizon:2,blend:.8}} as const;
 export interface AISearch {version:number;me:string;v:AIView;rng:()=>number;prof:Profile;cands:{a:Action;s:number}[];sum:number[];n:number[];samples:number;horizon:number;blend:number;i:number;j:number;base:State|null;x:State|null;stop:number;moves:number;steps:number}
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,Math.floor(x)));
 function guard(v:AIView){if(!v.currentPlayer||!v.legalActions.length)throw new Error('AI requires its own active-player view');const p=v.players.find(p=>p.id===v.currentPlayer)!;if(p.reserved.some(r=>r.cardId===null)||v.players.some(q=>q.id!==p.id&&q.reserved.some(r=>r.cardId!==null)))throw new Error('AI view privacy violation');}
 // Monte Carlo search over the top candidates: hidden cards are re-dealt from the public view for every sample (no peeking).
 // Returns null when the level or the moment needs no search (easy/normal, return/noble phase, final round, single option).
-export function searchStart(v:AIView,difficulty:Difficulty,options:AIOptions={}):AISearch|null{guard(v);if((difficulty!=='hard'&&difficulty!=='expert')||v.phase!=='action'||v.finalRound!==null)return null;const prof=profileOf(difficulty,options,options.random??Math.random);const list=ranked(v,true,prof);if(list.length<2)return null;const plan=difficulty==='expert'&&v.players.length>2?SEARCH_PLAN.expertMulti:SEARCH_PLAN[difficulty];const cands=list.slice(0,clamp(options.topK??plan.topK,1,8));return {version:v.version,me:v.currentPlayer!,v,rng:options.random??Math.random,prof,cands,sum:cands.map(()=>0),n:cands.map(()=>0),samples:clamp(options.samples??plan.samples,1,8),horizon:clamp(options.horizon??plan.horizon,1,4),blend:options.blend??plan.blend,i:0,j:0,base:null,x:null,stop:0,moves:0,steps:0};}
+export function searchStart(v:AIView,difficulty:Difficulty,options:AIOptions={}):AISearch|null{guard(v);if(difficulty!=='expert'||v.phase!=='action'||v.finalRound!==null)return null;const prof=profileOf(difficulty,options,options.random??Math.random);const list=ranked(v,true,prof);if(list.length<2)return null;const plan=SEARCH_PLAN.expert;const cands=list.slice(0,clamp(options.topK??plan.topK,1,8));return {version:v.version,me:v.currentPlayer!,v,rng:options.random??Math.random,prof,cands,sum:cands.map(()=>0),n:cands.map(()=>0),samples:clamp(options.samples??plan.samples,1,8),horizon:clamp(options.horizon??plan.horizon,1,4),blend:options.blend??plan.blend,i:0,j:0,base:null,x:null,stop:0,moves:0,steps:0};}
 // Runs at most `budget` simulated moves and returns true when every rollout is finished, so one decision can be split across short calls.
 export function searchStep(q:AISearch,budget=Infinity):boolean{let used=0;while(q.i<q.samples){if(!q.x){if(!q.base)q.base=sampleState(q.v,q.rng);q.x=simulate(q.base,q.me,q.cands[q.j].a);q.stop=q.x.completedTurns+q.horizon*q.x.players.length;q.moves=0;used++;q.steps++;}
  while(q.x.phase!=='finished'&&q.x.completedTurns<q.stop&&q.moves<80){if(used>=budget)return false;const who=q.x.players[q.x.currentPlayer].id;q.x=simulate(q.x,who,ranked(viewFor(q.x,who),true)[0].a);q.moves++;used++;q.steps++;}
@@ -69,7 +70,7 @@ export function chooseAIAction(v:AIView,difficulty:Difficulty,options:AIOptions=
   if(v.phase==='action'){const me=v.players.find(p=>p.id===v.currentPlayer)!,enemies=v.players.filter(q=>q.id!==me.id&&!q.resigned);let top:{a:Action;z:number}|null=null;for(const x of a)if(x.type==='buy'||x.type==='reserveMarket'){const z=threat(v,enemies,x.cardId,v.target??15).z+(x.type==='buy'?.01:0);if(z>0&&(!top||z>top.z))top={a:x,z}}if(top&&rng()<sig(prof.b0+BLOCK_SLOPE*top.z))return top.a;}
   const buys=a.filter(x=>x.type==='buy');const take=a.filter(x=>x.type==='takeDifferent'||x.type==='takeDouble');const pool=buys.length&&rng()<PROFILE.easy.buy?buys:take.length&&rng()<.88?take:a;return pool[Math.floor(rng()*pool.length)];}
  const q=searchStart(v,difficulty,{...options,random:rng});if(q){searchStep(q);return searchPick(q);}
- const hard=difficulty!=='normal',list=ranked(v,hard,prof);let pick=list[0];
+ const hard=difficulty==='expert',list=ranked(v,hard,prof);let pick=list[0];
  if(v.phase==='action')pick=slip(list,prof.temp,rng);
  return improvePayment(v,pick.a,hard);
 }

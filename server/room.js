@@ -6,7 +6,7 @@ import {cleanSettings,cleanAction,snapshot,clip} from './protocol.js';
 import {logEntryOf} from '../src/record.js';
 
 const GRACE=45000;            // a disconnected player keeps the seat this long on their turn, then the AI moves for them
-const AI_PACE=[600,950];      // AI waits like a person before moving (ms)
+const AI_PACE=[850,1300];      // AI waits like a person before moving (ms)
 const SLICE=12;               // simulated moves per call (~2-3 ms CPU): stays well inside the free plan's 10 ms per call
 const SEARCH_CAP=3000;        // after 3 s of slices, play the best move found so far
 const IDLE=24*3600*1000;      // rooms nobody touches for a day are deleted

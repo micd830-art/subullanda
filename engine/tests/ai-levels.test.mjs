@@ -10,9 +10,9 @@ test('hard clearly beats normal (difficulty ladder)',()=>{let hard=0;const n=40;
 test('a search split into small slices picks the same move as one long search',()=>{let s=createGame([{id:'a',name:'A'},{id:'b',name:'B'},{id:'c',name:'C'}],{random:rng(42)});const r=rng(7);let checked=0;
  for(let k=0;k<60&&s.phase!=='finished';k++){const id=s.players[s.currentPlayer].id,v=viewFor(s,id);
   const one=searchStart(v,'expert',{random:rng(1000+k)}),sliced=searchStart(v,'expert',{random:rng(1000+k)});
-  if(one){searchStep(one);let calls=0;while(!searchStep(sliced,12))calls++;assert.deepEqual(searchPick(sliced),searchPick(one));assert.equal(sliced.steps,one.steps);checked++;assert.ok(calls>3)}
+  if(one){searchStep(one);let calls=0;while(!searchStep(sliced,4))calls++;assert.deepEqual(searchPick(sliced),searchPick(one));assert.equal(sliced.steps,one.steps);checked++;assert.ok(calls>3)}
   s=applyCommand(s,id,{expectedVersion:s.version,action:chooseAIAction(v,'normal',{random:r})}).state}
  assert.ok(checked>10,'compared '+checked+' searches')});
-test('easy and normal never search; hard/expert do not search in the final round or a return phase',()=>{const s=createGame([{id:'a',name:'A'},{id:'b',name:'B'}],{random:rng(3)});const v=viewFor(s,s.players[s.currentPlayer].id);
- assert.equal(searchStart(v,'easy'),null);assert.equal(searchStart(v,'normal'),null);assert.ok(searchStart(v,'hard'));
+test('only expert searches, and not in the final round or a return phase',()=>{const s=createGame([{id:'a',name:'A'},{id:'b',name:'B'}],{random:rng(3)});const v=viewFor(s,s.players[s.currentPlayer].id);
+ assert.equal(searchStart(v,'easy'),null);assert.equal(searchStart(v,'normal'),null);assert.equal(searchStart(v,'hard'),null);assert.ok(searchStart(v,'expert'));
  assert.equal(searchStart({...v,finalRound:1},'expert'),null);});

@@ -12,23 +12,23 @@ export interface AIOptions {
 }
 export declare const PROFILE: {
     readonly easy: {
-        readonly b0: -3.5;
+        readonly b0: -4.5;
         readonly temp: 0;
-        readonly buy: 0.8;
+        readonly buy: 0.6;
     };
     readonly normal: {
+        readonly b0: -3;
+        readonly temp: 10;
+        readonly buy: 0;
+    };
+    readonly hard: {
         readonly b0: -2;
         readonly temp: 1.5;
         readonly buy: 0;
     };
-    readonly hard: {
+    readonly expert: {
         readonly b0: -0.8;
         readonly temp: 3;
-        readonly buy: 0;
-    };
-    readonly expert: {
-        readonly b0: 0.3;
-        readonly temp: 1.5;
         readonly buy: 0;
     };
 };
@@ -39,23 +39,11 @@ type Profile = {
 };
 export declare function sampleState(v: AIView, rng: () => number): State;
 export declare const SEARCH_PLAN: {
-    readonly hard: {
+    readonly expert: {
         readonly topK: 4;
         readonly samples: 2;
         readonly horizon: 2;
         readonly blend: 0.8;
-    };
-    readonly expert: {
-        readonly topK: 4;
-        readonly samples: 3;
-        readonly horizon: 3;
-        readonly blend: 0.6;
-    };
-    readonly expertMulti: {
-        readonly topK: 4;
-        readonly samples: 3;
-        readonly horizon: 2;
-        readonly blend: 0.7;
     };
 };
 export interface AISearch {
