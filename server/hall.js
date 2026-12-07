@@ -15,8 +15,8 @@ const KEEP=25;
 const experts=e=>e.ais?e.ais.split(',').filter(l=>l==='expert').length:1;
 export const hallOrder=(a,b)=>(a.rank||1)-(b.rank||1)||experts(b)-experts(a)||b.players-a.players||(a.rounds>0?a.rounds:999)-(b.rounds>0?b.rounds:999)||a.at-b.at||a.id-b.id;
 // Hand-entered once (the game itself stayed on the player's phone): 규탕, 4-player game with an expert AI, 1st place,
-// 2026-12-08 01:51 KST, 18 points. -1 / 0 in a column means "not known".
-const SEED={game:'seed:gyutang-20261208-0151',name:'규탕',players:4,rank:1,score:18,at:1796662260000};
+// 2026-12-08 01:51 KST, 18 points (target 15), 28 rounds, play time 3:17, three expert AIs (details from the player).
+const SEED={game:'seed:gyutang-20261208-0151',name:'규탕',players:4,rank:1,score:18,target:15,rounds:28,ms:197000,ais:'expert,expert,expert',at:1796662260000};
 const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
 export class Hall extends DurableObject{
  constructor(ctx,env){super(ctx,env);ctx.blockConcurrencyWhile(async()=>{const sql=ctx.storage.sql;
@@ -33,12 +33,14 @@ export class Hall extends DurableObject{
    for(const id of seeds.slice(1))sql.exec('DELETE FROM hall WHERE id=?',id);
    const free=!sql.exec('SELECT 1 FROM hall WHERE id=1').toArray().length;
    if(seeds.length&&seeds[0]!==1&&free)sql.exec('UPDATE hall SET id=1 WHERE id=?',seeds[0]);
-   else if(!seeds.length)sql.exec('INSERT INTO hall (id,name,mode,ais,players,target,score,rank,rounds,ms,shared,at,token,game) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',free?1:null,SEED.name,'solo','',SEED.players,-1,SEED.score,SEED.rank,-1,0,0,SEED.at,'',SEED.game);
+   else if(!seeds.length)sql.exec('INSERT INTO hall (id,name,mode,ais,players,target,score,rank,rounds,ms,shared,at,token,game) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',free?1:null,SEED.name,'solo',SEED.ais,SEED.players,SEED.target,SEED.score,SEED.rank,SEED.rounds,SEED.ms,0,SEED.at,'',SEED.game);
    sql.exec('UPDATE hall SET score=? WHERE game=?',SEED.score,SEED.game);
    // the hall holds only the hand-entered record and games a person played and chose to send (they carry a game hash);
    // anything else (online-room entries of v6.0, entries sent before v6.1) leaves
    sql.exec("DELETE FROM hall WHERE game=''");
    sql.exec("INSERT INTO hall_meta (key) VALUES ('seed-fix-1')")}
+  // v6.1.2: the player's details for the hand-entered game
+  if(!sql.exec("SELECT 1 FROM hall_meta WHERE key='seed-fix-2'").toArray().length){sql.exec('UPDATE hall SET ais=?,target=?,rounds=?,ms=? WHERE game=?',SEED.ais,SEED.target,SEED.rounds,SEED.ms,SEED.game);sql.exec("INSERT INTO hall_meta (key) VALUES ('seed-fix-2')")}
   for(const r of this.ranked().slice(KEEP))sql.exec('DELETE FROM hall WHERE id=?',r.id)})}
  add(e,token,game){const sql=this.ctx.storage.sql,next=sql.exec('SELECT COALESCE(MAX(id),0)+1 AS n FROM hall').one().n;sql.exec('INSERT INTO hall (id,name,mode,ais,players,target,score,rank,rounds,ms,shared,at,token,game) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',next,e.name,e.mode,e.ais||'',e.players,e.target,e.score,e.rank||1,e.rounds,e.ms,e.shared?1:0,Date.now(),token,game);const id=next;const out=this.ranked().slice(KEEP);for(const r of out)sql.exec('DELETE FROM hall WHERE id=?',r.id);return {id,kept:!out.some(r=>r.id===id)}}
  ranked(){return this.ctx.storage.sql.exec('SELECT id,name,mode,ais,players,target,score,rank,rounds,ms,shared,at FROM hall').toArray().sort(hallOrder)}
