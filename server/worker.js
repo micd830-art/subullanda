@@ -13,6 +13,7 @@ export default {
   const origin=req.headers.get('Origin');
   if(origin&&origin!==url.origin)return json({error:'다른 사이트에서 온 요청은 받을 수 없습니다.'},403);
   if(url.pathname==='/api/ping')return json({ok:true});
+  if(url.pathname==='/api/hall/rename'&&req.method==='POST'){let data;try{data=await body(req,2048)}catch{return json({error:'요청 형식이 올바르지 않습니다.'},400)}return env.HALL.get(env.HALL.idFromName('global')).fetch('https://hall/rename',{method:'POST',body:JSON.stringify(data)})}
   if(url.pathname==='/api/hall'){
    const hall=env.HALL.get(env.HALL.idFromName('global'));
    if(req.method==='GET')return hall.fetch('https://hall/list');

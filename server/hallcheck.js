@@ -1,14 +1,16 @@
 // Pure check of a submitted solo game for the Hall of Fame (no Cloudflare APIs, so Node tests can use it).
 import {replay,assertInvariants,score,targetOf,TARGETS,COLORS,LEVELS,total,standings} from '../engine/dist/index.js';
-// "Beating" the expert AI: 1st place in a 2- or 3-player game, top three in a 4-player game.
+// Hall of Fame (v6.1): single-player games with at least one expert AI among the opponents.
+// "Beating" them: 1st place in a 2- or 3-player game, top three in a 4-player game.
 export const hallLimit=n=>n===4?3:1;
-import {cleanAction,clip} from './protocol.js';
+import {cleanAction,clip,LEVELS as AI_LEVELS} from './protocol.js';
 const MAX_MS=6*3600*1000;
 export function verifySoloRecord(rec){
  const no=error=>({ok:false,error});
  if(!rec||typeof rec!=='object')return no('기록 형식이 올바르지 않습니다.');
  const name=clip(rec.name,12);if(!name)return no('이름을 입력하세요.');
- if(!Array.isArray(rec.levels)||!rec.levels.length||rec.levels.some(l=>l!=='expert'))return no('전문가 AI와 둔 판만 올릴 수 있습니다.');
+ if(!Array.isArray(rec.levels)||!rec.levels.length||rec.levels.some(l=>!AI_LEVELS.includes(l)))return no('기록 형식이 올바르지 않습니다.');
+ if(!rec.levels.includes('expert'))return no('전문가 AI가 한 명 이상 있는 판만 올릴 수 있습니다.');
  const s0=rec.start,moves=rec.moves;
  if(!s0||typeof s0!=='object'||!Array.isArray(s0.players)||!Array.isArray(moves)||moves.length>900)return no('기록 형식이 올바르지 않습니다.');
  const n=s0.players.length;if(n<2||n>4||rec.levels.length!==n-1)return no('인원이 맞지 않습니다.');
@@ -24,5 +26,5 @@ export function verifySoloRecord(rec){
  let s;try{s=replay(s0,moves.map(m=>({p:Number(m?.p),a:cleanAction(m?.a)})))}catch{return no('규칙에 맞지 않는 수가 있습니다.')}
  const me=s.players[seat],st=standings(s),mine=st.find(x=>x.id===me.id);
  if(s.phase!=='finished'||!mine||mine.resigned||mine.rank>hallLimit(n))return no(n===4?'3위 안에 든 판이 아닙니다.':'1위를 한 판이 아닙니다.');
- return {ok:true,entry:{name,mode:'solo',players:n,target:targetOf(s),score:score(me),rank:mine.rank,rounds:s.round,ms:Math.max(0,Math.min(MAX_MS,Math.round(Number(rec.ms)||0))),shared:st.filter(x=>x.rank===mine.rank).length>1}};
+ return {ok:true,entry:{name,mode:'solo',ais:rec.levels.join(','),players:n,target:targetOf(s),score:score(me),rank:mine.rank,rounds:s.round,ms:Math.max(0,Math.min(MAX_MS,Math.round(Number(rec.ms)||0))),shared:st.filter(x=>x.rank===mine.rank).length>1}};
 }

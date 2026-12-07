@@ -507,3 +507,108 @@ body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 74px)}
 .hall-win strong{font-family:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;font-size:18px;color:#6b4a0e}
 .hall-win span{font-size:13px;color:var(--muted)}
 .hall-win .join-row{width:min(100%,340px)}.hall-win .join-row input{letter-spacing:0;text-transform:none;font-weight:600}
+/* ===== v6.1 unfolded foldable phones and larger text =====
+   Everything here is scoped: html[data-fold] is set only while a foldable phone is open (app.js: foldable model or
+   iPhone with a wide screen, screen 600px+ on the short side). PCs, ordinary phones and tablets never get it, and a
+   folded phone loses it at once, so they keep the v6.0 layout exactly. html[data-ui] is the 글자·그림 크기 setting. */
+/* fitBoard() sets --fit-face so the whole table fits on one screen with nothing overlapping */
+html[data-fit] .market-row .card,html[data-fit] .market-row .deck{--face-height:var(--fit-face)!important}
+html[data-fold] main.board{max-width:none}
+/* compact player panels: name, score, goods and reserved count on one line */
+@media(min-width:701px){
+ html[data-fold] .opponent{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title stats' 'grid grid';align-items:center;column-gap:8px;row-gap:2px;padding:5px 9px 6px;--coin:clamp(19px,2.1vw,25px);--bonus:clamp(17px,1.85vw,22px)}
+ html[data-fold] .opponent .player-title{grid-area:title}html[data-fold] .opponent .stack-grid{grid-area:grid;gap:2px}html[data-fold] .opponent .pstats{grid-area:stats;gap:8px}
+ html[data-fold] .opponent .pstats>span:nth-child(2),html[data-fold] .opponent .pstats>span:nth-child(4){display:none}
+ html[data-fold] .opponent .player-title strong{font-size:18px}
+ html[data-fold] .opponent .stack{height:calc(var(--coin) + 5px)}html[data-fold] .opponent :is(.bonus-stack,.no-bonus){height:calc(var(--bonus)*1.15 + 5px)}
+ html[data-fold] .opponent .resource-col{gap:1px}
+ html[data-fold] .personal{padding:6px 12px 8px;gap:3px}
+ html[data-fold] .self-actions{margin-top:2px;min-height:38px;flex-wrap:wrap;row-gap:4px}
+ html[data-fold] .noble{width:clamp(52px,calc(var(--fit-face,140px)*.6),118px)}
+}
+/* upright, and nearly square (Pixel Fold, Galaxy Fold): players on top, market with the bank beside it, my panel below.
+   The bank, my goods and my reserved cards follow the card size, so no column sets the row height by itself. */
+@media(min-width:701px) and (orientation:portrait),(min-width:701px) and (orientation:landscape) and (max-aspect-ratio:6/5){
+ html[data-fold] .board{--pad:clamp(12px,2.4vw,24px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:'opp opp' 'market bank' 'self self';justify-content:stretch;align-content:start;align-items:start;gap:10px;padding:10px var(--pad);min-height:0}
+ html[data-fold] .opponents{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+ html[data-fold] .market{justify-self:stretch;max-width:none;width:auto;min-width:0;gap:8px}
+ html[data-fold] .market-row{grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch;gap:clamp(6px,1.2vw,12px)}
+ html[data-fold] .market-row .card,html[data-fold] .market-row .deck{width:100%}
+ html[data-fold] .nobles{min-height:0;gap:clamp(8px,1.6vw,14px)}
+ html[data-fold] .bank{flex-direction:column;justify-content:space-evenly;align-self:stretch;gap:0;padding:0;--coin:clamp(26px,calc(var(--fit-face,140px)*.28),62px)}
+ html[data-fold] .bank .trade-name{margin-top:4px}
+ html[data-fold] .personal{align-self:start}
+ html[data-fold] .personal-inner{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ html[data-fold] .reserve-slots .card{--face-height:clamp(62px,calc(var(--fit-face,140px)*.62),140px);max-height:none}
+ html[data-fold] .self-resources{--coin:clamp(30px,calc(var(--fit-face,140px)*.3),50px);--bonus:clamp(26px,calc(var(--fit-face,140px)*.25),42px)}
+ html[data-fold] body:has(.turn-timer:not([hidden])) main.board{min-height:0}
+}
+/* held sideways (Galaxy Z Fold8, iPhone Duo): the players' column on the left, the market in the middle, the bank on the
+   right, and nothing under the market, so the cards get the whole height */
+@media(min-width:701px) and (orientation:landscape) and (min-aspect-ratio:6/5){
+ html[data-fold] header{height:46px}
+ html[data-fold] .board{--bankw:clamp(60px,6.4vw,80px);grid-template-columns:clamp(226px,24.5vw,330px) minmax(0,max-content) var(--bankw);grid-template-rows:auto minmax(0,1fr);grid-template-areas:'opp market bank' 'self market bank';justify-content:center;align-items:start;column-gap:clamp(10px,1.4vw,20px);row-gap:8px;padding:8px clamp(10px,1.4vw,16px);min-height:calc(100dvh - 46px)}
+ html[data-fold] .opponents{display:grid;grid-auto-flow:row;gap:6px}
+ html[data-fold] .market{align-self:center;justify-self:stretch;max-width:none;width:auto;min-width:0}
+ html[data-fold] .market-row{column-gap:clamp(6px,.9vw,12px)}
+ html[data-fold] .nobles{min-height:0;gap:clamp(8px,1.2vw,14px)}
+ html[data-fold] .bank{align-self:stretch;flex-direction:column;justify-content:space-evenly;gap:2px;padding:0;--coin:clamp(40px,4.6vw,54px)}
+ html[data-fold] .personal{align-self:end}
+ html[data-fold] .personal-inner{grid-template-columns:minmax(0,1fr);gap:6px;align-items:start}
+ html[data-fold] .self-resources{--coin:clamp(28px,3.1vw,38px);--bonus:clamp(24px,2.65vw,32px)}
+ html[data-fold] .reserve-zone{border-left:0;padding-left:0;border-top:1px solid rgba(110,88,60,.3);padding-top:6px;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px}
+ html[data-fold] .reserve-slots{max-width:none;justify-content:start;grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-fold] .reserve-slots .card{--face-height:clamp(64px,8.6vw,104px)}
+ html[data-fold] body:has(.turn-timer:not([hidden])) main.board{min-height:calc(100dvh - 66px)}
+}
+/* larger text and numbers (설정 → 글자·그림 크기); 보통 changes nothing */
+.pp,.req-chips{display:none}
+html:not([data-ui="m"]) .noble.illustrated{container-type:inline-size}
+html:not([data-ui="m"]) .pp{display:grid;position:absolute;left:2.5%;top:1.8%;--pd:max(19px,25cqw);min-width:var(--pd);height:var(--pd);padding:0 .14em;place-items:center;border-radius:5px;background:rgba(251,245,232,.95);color:#2b251f;border:1px solid rgba(110,88,60,.55);font-style:normal;font-weight:800;font-size:calc(var(--pd)*.78);line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(30,20,10,.3);pointer-events:none}
+html:not([data-ui="m"]) .req-chips{display:flex;position:absolute;left:3%;bottom:4%;flex-direction:column;gap:max(1px,2cqw);pointer-events:none}
+.rq{--d:max(15px,20cqw);width:var(--d);height:calc(var(--d)*1.1);border-radius:3px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:calc(var(--d)*.72);line-height:1;font-variant-numeric:tabular-nums;background:var(--gem);color:var(--txt);border:1px solid rgba(30,20,10,.5);box-shadow:0 1px 1.5px rgba(30,20,10,.3)}
+html[data-ui="l"] .cc{--d:max(17px,22cqw)}
+html[data-ui="xl"] .cc{--d:max(20px,27cqw)}
+html[data-ui="xl"] .pp{--pd:max(22px,31cqw)}
+html[data-ui="xl"] .rq{--d:max(17px,24cqw)}
+html[data-ui="l"] :is(.coin,.bonus)>b,html[data-ui="l"] .deck-count{zoom:1.25}
+html[data-ui="xl"] :is(.coin,.bonus)>b,html[data-ui="xl"] .deck-count{zoom:1.5}
+html[data-ui="l"] :is(.trade-name,.pstats,.player-title>span,.self-count,.reserve-title,.quiet-hint,.hand-btn,.goal-chip,.toast,.why){zoom:1.18}
+html[data-ui="xl"] :is(.trade-name,.pstats,.player-title>span,.self-count,.reserve-title,.quiet-hint,.hand-btn,.goal-chip,.toast,.why){zoom:1.36}
+html:not([data-ui="m"]) .pstats{flex-wrap:wrap;row-gap:0;column-gap:6px;justify-content:space-between}
+html[data-ui="l"] .scrim :is(p,li,label,h3,.hall-main,.inspect-tip){zoom:1.12}
+html[data-ui="xl"] .scrim :is(p,li,label,h3,.hall-main,.inspect-tip){zoom:1.25}
+/* four costs and a prestige badge on one card: the chips shrink a little in 아주 크게 so they never cover the badge */
+html[data-ui="xl"] .cost-chips:has(>.cc:nth-child(4)) .cc{--d:max(14px,19cqw)}
+html[data-ui="xl"] .cost-chips:has(>.cc:nth-child(4)){gap:1px}
+/* player panels: bigger goods so the larger counts do not hide them */
+html[data-ui="l"] .opponent :is(.coin,.bonus)>b{zoom:1.12}
+html[data-ui="xl"] .opponent :is(.coin,.bonus)>b{zoom:1.25}
+@media(min-width:701px){
+ html[data-fold][data-ui="l"] .opponent{--coin:clamp(21px,2.35vw,27px);--bonus:clamp(19px,2.05vw,24px)}
+ html[data-fold][data-ui="xl"] .opponent{--coin:clamp(23px,2.6vw,29px);--bonus:clamp(20px,2.25vw,26px)}
+}
+/* noble requirements: one row along the bottom edge, sized to the tile, so they stay inside it and off the printed 3 */
+html:not([data-ui="m"]) .req-chips{flex-direction:row;left:3%;bottom:3.5%;gap:2cqw}
+html[data-ui="l"] .rq{--d:20cqw}
+html[data-ui="xl"] .rq{--d:24cqw}
+/* online games: keep a strip free for the one-line chat at the bottom left, so it covers nothing */
+html[data-fold] body[data-online][data-screen="game"] main.board{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+@media(min-width:701px) and (orientation:landscape) and (min-aspect-ratio:6/5){html[data-fold] body[data-online][data-screen="game"] main.board{min-height:calc(100dvh - 46px)}}
+/* larger chips sit on a paper strip, so the smaller printed costs underneath do not peek out between them */
+html:not([data-ui="m"]) .cost-chips{padding:max(1px,1cqw);border-radius:999px;background:rgba(251,245,232,.94);box-shadow:0 1px 2px rgba(30,20,10,.25)}
+html:not([data-ui="m"]) .req-chips{padding:max(1px,1cqw);border-radius:4px;background:rgba(251,245,232,.94);box-shadow:0 1px 2px rgba(30,20,10,.25)}
+/* Hall of Fame: rename one's own entry */
+.hall-rename-btn{padding:1px 8px!important;font-size:12px;border-radius:10px}
+.hall-rename{display:flex;gap:6px;width:100%}.hall-rename input{flex:1;min-width:0;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-hi,#fff);color:var(--ink);font:inherit}
+.hall-rename button{padding:5px 10px}
+/* nearly square open foldables (Pixel Fold, either way up): the bank in two columns, so it never sets the market's height */
+@media(min-width:701px) and (min-aspect-ratio:5/6) and (max-aspect-ratio:6/5){
+ html[data-fold] .bank{display:grid;grid-template-columns:repeat(2,auto);grid-auto-flow:row;align-content:space-evenly;justify-content:center;column-gap:4px;row-gap:2px}
+}
+/* my goods and reserved cards grow with the market cards (fitBoard balances them), so the lower part matches the table */
+@media(min-width:701px) and (orientation:portrait),(min-width:701px) and (orientation:landscape) and (max-aspect-ratio:6/5){
+ html[data-fold] .self-resources{--coin:clamp(30px,calc(var(--fit-face,140px)*.33),56px);--bonus:clamp(26px,calc(var(--fit-face,140px)*.28),48px)}
+ html[data-fold] .reserve-slots .card{--face-height:clamp(62px,calc(var(--fit-face,140px)*.74),170px)}
+}
+
