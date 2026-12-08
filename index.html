@@ -1643,7 +1643,7 @@ function hallAskDialog(){const x=hallAsk?.where==='session'?session:saved;if(!x)
  return `<h2>명예의 전당에 오르시겠습니까?</h2><p>${hallAsk.where==='saved'?'지난 판에서 ':''}${n}인전 ${me.rank}위를 했습니다 (AI ${ais}). 올리면 누구나 시작 화면의 명예의 전당에서 볼 수 있습니다.</p><label class="hall-ask-name">이름 <input data-hall-name maxlength="12" value="${esc(hallName)}" aria-label="명예의 전당에 올릴 이름"></label>${hallAskError?`<p class="form-error">${esc(hallAskError)}</p>`:''}${B('hall-yes',hallSending?'올리는 중…':'올리기','primary',hallSending)}${B('hall-no','올리지 않기','quiet',hallSending)}`}
 async function sendHall(x,name){if(hallSending||!hallPending(x))return null;hallSending=true;const levels=x.state.players.slice(1).map(p=>x.bots[p.id]),ms=x===session?elapsed():x.elapsed||0;let res=null;
  try{if(ONLINE){const r=await fetch('/api/hall',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,levels,start:x.start,moves:x.moves,seat:0,ms})});const d=await r.json().catch(()=>({}));
-   if(r.ok&&d.id){res={id:d.id,name,out:d.kept===false};const m=hallMine();m[`${d.id}:${d.at}`]=d.token;try{localStorage.setItem(HALL_MINE,JSON.stringify(m))}catch{}}else if(r.status===422||r.status===400)res={id:0,refused:d.error||'기록할 수 없는 판입니다.'}}
+   if(r.ok&&d.id){res={id:d.id,name,out:d.kept===false};const m=hallMine();m[`${d.id}:${d.at}`]=d.token;try{localStorage.setItem(HALL_MINE,JSON.stringify(m))}catch{}}else if(r.status===422||r.status===400)res={id:0,refused:true}}
   else{const st=standings(x.state),me=st.find(y=>y.id==='p0'),p0=x.state.players[0],list=read(HALL_KEY,[]),id=Date.now();list.unshift({id,name,mode:'solo',ais:levels.join(','),players:x.state.players.length,target:x.state.target??15,score:score(p0),rank:me.rank,rounds:x.state.round,ms,shared:st.filter(y=>y.rank===me.rank).length>1,at:id});const kept=list.sort(hallOrder).slice(0,HALL_SIZE);try{localStorage.setItem(HALL_KEY,JSON.stringify(kept))}catch{}const m=hallMine();m[`${id}:${id}`]='local';try{localStorage.setItem(HALL_MINE,JSON.stringify(m))}catch{}res={id,name,out:!kept.some(y=>y.id===id)}}}catch{}
  hallSending=false;if(res)keepHall(x,res);return res}
 function keepHall(x,h){x.hall=h;if(x===session)store();else try{localStorage.setItem(KEY,JSON.stringify(x))}catch{}}
@@ -1654,12 +1654,13 @@ async function answerHall(yes){if(!hallAsk||hallSending)return;const x=hallAsk.w
  const name=hallName.trim().slice(0,12);if(!name){hallAskError='이름을 입력하세요.';render();return}
  render();const res=await sendHall(x,name);
  if(!res){hallAskError='서버에 연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';render();return}
- if(res.refused){notify('명예의 전당에 올리지 못했습니다: '+res.refused)}else if(res.out){notify(`명예의 전당 ${HALL_SIZE}위 안에 들지 못했습니다`,2600)}else{myName=name;try{localStorage.setItem('subullan-name',JSON.stringify(name))}catch{}sound('medal');notify(`명예의 전당에 올랐습니다${ONLINE?` · 제${res.id}호`:''}`)}
+ // a refused game (only possible from a page opened before a rule change, or altered data) passes quietly
+ if(res.refused){}else if(res.out){notify(`명예의 전당 ${HALL_SIZE}위 안에 들지 못했습니다`,2600)}else{myName=name;try{localStorage.setItem('subullan-name',JSON.stringify(name))}catch{}sound('medal');notify(`명예의 전당에 올랐습니다${ONLINE?` · 제${res.id}호`:''}`)}
  afterHallAsk(then)}
 function hallBlock(){if(online()||!session||!hallQualifies(session))return '';const h=session.hall;
  if(!h)return `<div class="hall-win"><strong>명예의 전당 조건을 채웠습니다!</strong><span>나갈 때 올릴지 묻습니다.</span>${B('hall-ask','명예의 전당에 올리기','primary')}</div>`;
  if(h.declined)return '';
- if(h.refused)return `<div class="hall-win"><strong>명예의 전당에 올리지 못했습니다</strong><span>${esc(h.refused)}</span></div>`;
+ if(h.refused)return '';
  if(h.out)return `<div class="hall-win"><strong>명예의 전당 ${HALL_SIZE}위 안에 들지 못했습니다</strong>${B('hall','명예의 전당 보기','quiet')}</div>`;
  return `<div class="hall-win done"><strong>명예의 전당에 올랐습니다${ONLINE&&h.id?` · 제${h.id}호`:''}</strong><span>이름 「${esc(h.name||hallNameOf(session))}」 · 명예의 전당에서 바꿀 수 있습니다.</span>${B('hall','명예의 전당 보기','quiet')}</div>`}
 async function renameHall(){const id=hallEdit,name=hallEditName.trim().slice(0,12);if(!name){if(hallData)hallData.renameError='이름을 입력하세요.';render();return}const e0=hallData?.list?.find(y=>y.id===id),token=e0&&hallMine()[`${id}:${e0.at}`];if(!token)return;
