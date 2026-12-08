@@ -25,6 +25,6 @@ export function verifySoloRecord(rec){
  const seat=Number.isInteger(rec.seat)?rec.seat:0;if(seat<0||seat>=n)return no('자리가 맞지 않습니다.');
  let s;try{s=replay(s0,moves.map(m=>({p:Number(m?.p),a:cleanAction(m?.a)})))}catch{return no('규칙에 맞지 않는 수가 있습니다.')}
  const me=s.players[seat],st=standings(s),mine=st.find(x=>x.id===me.id);
- if(s.phase!=='finished'||!mine||mine.resigned||mine.rank>hallLimit(n))return no('1위를 한 판이 아닙니다.');
+ if(s.phase!=='finished'||!mine||mine.resigned||mine.rank>hallLimit(n))return no('기록할 수 없는 판입니다.');
  return {ok:true,entry:{name,mode:'solo',ais:rec.levels.join(','),players:n,target:targetOf(s),score:score(me),rank:mine.rank,rounds:s.round,ms:Math.max(0,Math.min(MAX_MS,Math.round(Number(rec.ms)||0))),shared:st.filter(x=>x.rank===mine.rank).length>1}};
 }
