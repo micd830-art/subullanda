@@ -1655,14 +1655,14 @@ async function answerHall(yes){if(!hallAsk||hallSending)return;const x=hallAsk.w
  render();const res=await sendHall(x,name);
  if(!res){hallAskError='서버에 연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';render();return}
  // a refused game (only possible from a page opened before a rule change, or altered data) passes quietly
- if(res.refused){}else if(res.out){notify(`명예의 전당 ${HALL_SIZE}위 안에 들지 못했습니다`,2600)}else{myName=name;try{localStorage.setItem('subullan-name',JSON.stringify(name))}catch{}sound('medal');notify(`명예의 전당에 올랐습니다${ONLINE?` · 제${res.id}호`:''}`)}
+ if(res.refused){}else if(res.out){notify(`명예의 전당 ${HALL_SIZE}위 안에 들지 못했습니다`,2600)}else{myName=name;try{localStorage.setItem('subullan-name',JSON.stringify(name))}catch{}sound('medal');notify(`명예의 전당에 등록되었습니다${ONLINE?` · 제${res.id}호`:''}`)}
  afterHallAsk(then)}
 function hallBlock(){if(online()||!session||!hallQualifies(session))return '';const h=session.hall;
  if(!h)return `<div class="hall-win"><strong>명예의 전당 조건을 채웠습니다!</strong><span>나갈 때 올릴지 묻습니다.</span>${B('hall-ask','명예의 전당에 올리기','primary')}</div>`;
  if(h.declined)return '';
  if(h.refused)return '';
  if(h.out)return `<div class="hall-win"><strong>명예의 전당 ${HALL_SIZE}위 안에 들지 못했습니다</strong>${B('hall','명예의 전당 보기','quiet')}</div>`;
- return `<div class="hall-win done"><strong>명예의 전당에 올랐습니다${ONLINE&&h.id?` · 제${h.id}호`:''}</strong><span>이름 「${esc(h.name||hallNameOf(session))}」 · 명예의 전당에서 바꿀 수 있습니다.</span>${B('hall','명예의 전당 보기','quiet')}</div>`}
+ return `<div class="hall-win done"><strong>명예의 전당에 등록되었습니다${ONLINE&&h.id?` · 제${h.id}호`:''}</strong><span>이름 「${esc(h.name||hallNameOf(session))}」 · 명예의 전당에서 바꿀 수 있습니다.</span>${B('hall','명예의 전당 보기','quiet')}</div>`}
 async function renameHall(){const id=hallEdit,name=hallEditName.trim().slice(0,12);if(!name){if(hallData)hallData.renameError='이름을 입력하세요.';render();return}const e0=hallData?.list?.find(y=>y.id===id),token=e0&&hallMine()[`${id}:${e0.at}`];if(!token)return;
  try{if(ONLINE){const r=await fetch('/api/hall/rename',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,token,name})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'이름을 바꾸지 못했습니다.')}
   else{const list=read(HALL_KEY,[]);const e=list.find(y=>y.id===id);if(e)e.name=name;try{localStorage.setItem(HALL_KEY,JSON.stringify(list))}catch{}}
