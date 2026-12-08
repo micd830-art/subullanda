@@ -1,7 +1,7 @@
 // One room = one Durable Object. It owns the real game state, seats, AI turns, the turn clock and the chat.
 // Clients only ever receive viewFor(state, theirSeat): no deck order and no other player's reserved card ids.
 import {DurableObject} from 'cloudflare:workers';
-import {createGame,applyCommand,viewFor,assertInvariants,chooseAIAction,searchStart,searchStep,searchPick} from '../engine/dist/index.js';
+import {createGame,applyCommand,viewFor,assertInvariants,chooseAIAction,searchStart,searchStep,searchPick,SEARCH_PLAN} from '../engine/dist/index.js';
 import {cleanSettings,cleanAction,snapshot,clip} from './protocol.js';
 import {logEntryOf} from '../src/record.js';
 
@@ -201,7 +201,7 @@ export class Room extends DurableObject{
   const g=r.g,seat=g.currentPlayer,s=r.seats[seat],id=g.players[seat].id;
   if(s.ai||s.left){
    const level=s.ai||'normal';
-   if(!this.search||this.search.version!==g.version){let q=null;try{q=searchStart(viewFor(g,id),level)}catch{}this.search={version:g.version,q,from:now,done:!q}}
+   if(!this.search||this.search.version!==g.version){let q=null;try{q=searchStart(viewFor(g,id),level,SEARCH_PLAN.server)}catch{}this.search={version:g.version,q,from:now,done:!q}}
    const sr=this.search;
    if(!sr.done){
     try{sr.done=searchStep(sr.q,SLICE)}catch{sr.q=null;sr.done=true}
@@ -209,7 +209,7 @@ export class Room extends DurableObject{
    }
    if(now<r.aiAt){await this.ctx.storage.setAlarm(r.aiAt);return}
    this.search=null;
-   let a;try{a=sr.q?searchPick(sr.q):chooseAIAction(viewFor(g,id),level)}catch{a=chooseAIAction(viewFor(g,id),'normal')}
+   let a;try{a=sr.q?searchPick(sr.q):chooseAIAction(viewFor(g,id),level,SEARCH_PLAN.server)}catch{a=chooseAIAction(viewFor(g,id),'normal')}
    try{await this.apply(seat,a,s.left?'left':null)}catch{await this.apply(seat,chooseAIAction(viewFor(g,id),'normal'),s.left?'left':null)}
    return;
   }

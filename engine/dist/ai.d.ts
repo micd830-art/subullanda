@@ -35,8 +35,8 @@ export declare const PROFILE: {
         readonly eps: 0.03;
     };
     readonly expert: {
-        readonly b0: -0.5;
-        readonly temp: 2;
+        readonly b0: 2;
+        readonly temp: 0.5;
         readonly buy: 0;
         readonly top: 4;
         readonly eps: 0;
@@ -52,6 +52,12 @@ type Profile = {
 export declare function sampleState(v: AIView, rng: () => number): State;
 export declare const SEARCH_PLAN: {
     readonly expert: {
+        readonly topK: 8;
+        readonly samples: 8;
+        readonly horizon: 3;
+        readonly blend: 0.4;
+    };
+    readonly server: {
         readonly topK: 4;
         readonly samples: 2;
         readonly horizon: 2;

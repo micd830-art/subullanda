@@ -13,8 +13,10 @@ export interface AIOptions {random?:()=>number; samples?:number; horizon?:number
 // v6.0 fourth pass: easy, normal and hard lowered a lot (wider confusion, some aimless moves); expert unchanged.
 // v6.0 fifth pass: normal lowered again to sit just above the old easy (half of its moves aimless, wide confusion).
 // v6.2: hard raised moderately (fewer slips and aimless moves, blocks more often), expert raised slightly (more blocking, less noise).
+// v6.3: expert made very hard: it notices nearly every threat (β₀ +2) and blocks it, and searches much deeper (8 candidates x 8 deals x
+// 3 rounds, trusting the look-ahead more); a little noise (T 0.5) still lets it slip now and then between close moves.
 // top = how many of the best moves can be confused; eps = chance of an aimless move (any legal move).
-export const PROFILE={easy:{b0:-5,temp:0,buy:.45,top:0,eps:0},normal:{b0:-4.5,temp:16,buy:0,top:12,eps:.5},hard:{b0:-2,temp:3,buy:0,top:5,eps:.03},expert:{b0:-.5,temp:2,buy:0,top:4,eps:0}} as const;
+export const PROFILE={easy:{b0:-5,temp:0,buy:.45,top:0,eps:0},normal:{b0:-4.5,temp:16,buy:0,top:12,eps:.5},hard:{b0:-2,temp:3,buy:0,top:5,eps:.03},expert:{b0:2,temp:.5,buy:0,top:4,eps:0}} as const;
 const BLOCK_SLOPE=1.2;
 const sig=(x:number)=>1/(1+Math.exp(-x));
 type Profile={b0:number;temp:number;top:number;eps:number;rng:()=>number};
@@ -56,7 +58,9 @@ function potential(s:State,p:Player){const b=bonuses(p),t=p.tokens;const ids=[..
 function evaluate(s:State,id:string){const p=s.players.find(p=>p.id===id)!;if(s.phase==='finished')return s.winners.includes(id)?(s.winners.length===1?60:35):-60;const out=s.resigned??[];const others=s.players.filter(q=>q.id!==id&&!out.includes(q.id));const max=Math.max(...others.map(score));let threat=-Infinity,tp=0;for(const q of others){const pq=potential(s,q),x=score(q)*2.6+pq;if(x>threat){threat=x;tp=pq;}}return score(p)*2.6-max*1.55+Math.min(p.purchased.length,12)*.65+total(p.tokens)*.24+p.tokens.gold*.28-p.reserved.length*.12+potential(s,p)-tp*.35;}
 // Search size per level (lighter since the v6.0 balance patches); measured ladder 2p: normal>easy 85%, hard>normal 62%, expert>hard 68%.
 // 4p (25% = equal): one hard among three normal wins 48%; one expert among three hard wins 31% (a shorter look-ahead suits 3-4 players).
-export const SEARCH_PLAN={expert:{topK:4,samples:2,horizon:2,blend:.8}} as const;
+// Browser (single player, on the player's own device): the full search. Server (online rooms): the lighter v6.2 search, so a room
+// stays inside the free plan; online games do not count for the Hall of Fame.
+export const SEARCH_PLAN={expert:{topK:8,samples:8,horizon:3,blend:.4},server:{topK:4,samples:2,horizon:2,blend:.8}} as const;
 export interface AISearch {version:number;me:string;v:AIView;rng:()=>number;prof:Profile;cands:{a:Action;s:number}[];sum:number[];n:number[];samples:number;horizon:number;blend:number;i:number;j:number;base:State|null;x:State|null;stop:number;moves:number;steps:number}
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,Math.floor(x)));
 function guard(v:AIView){if(!v.currentPlayer||!v.legalActions.length)throw new Error('AI requires its own active-player view');const p=v.players.find(p=>p.id===v.currentPlayer)!;if(p.reserved.some(r=>r.cardId===null)||v.players.some(q=>q.id!==p.id&&q.reserved.some(r=>r.cardId!==null)))throw new Error('AI view privacy violation');}
