@@ -18,11 +18,11 @@ test('Hall of Fame: a real winning game is accepted, a losing or doctored one is
  const rich=structuredClone(win);rich.start.players[0].tokens.gold=0;rich.start.bank.gold=4;rich.start.players[0].tokens.white=0;assert.equal(verifySoloRecord(rich).ok,false,'doctored start refused');
  const t0=performance.now();for(let i=0;i<20;i++)verifySoloRecord(win);const ms=(performance.now()-t0)/20;assert.ok(ms<10,`check takes ${ms.toFixed(1)} ms`);console.log(`hall check: ${win.moves.length} moves replayed in ${ms.toFixed(2)} ms; payload ${JSON.stringify(win).length} bytes`);
 });
-test('Hall of Fame: with 4 players a top-three finish counts; with 2 or 3 only first place',async()=>{
+test('Hall of Fame: only 1st place counts, also with 4 players',async()=>{
  const {standings}=await import('../../engine/dist/index.js');
- let third=null,last=null;for(let g=1;g<60&&(!third||!last);g++){const x=game(100+g,4);const r=standings(x.s).find(y=>y.id==='p0').rank;if(r===3&&!third)third=x.rec;if(r===4&&!last)last=x.rec}
- const ok=verifySoloRecord(third);assert.ok(ok.ok,ok.error);assert.equal(ok.entry.rank,3);
- assert.equal(verifySoloRecord(last).ok,false,'4th place is not enough');
+ let first=null,third=null;for(let g=1;g<80&&(!first||!third);g++){const x=game(100+g,4),st=standings(x.s),r=st.find(y=>y.id==='p0').rank;if(r===1&&st.filter(y=>y.rank===1).length===1&&!first)first=x.rec;if(r===3&&!third)third=x.rec}
+ const ok=verifySoloRecord(first);assert.ok(ok.ok,ok.error);assert.equal(ok.entry.rank,1);
+ assert.equal(verifySoloRecord(third).ok,false,'3rd of 4 is not enough any more');
  let second=null;for(let g=1;g<40&&!second;g++){const x=game(300+g,3);if(standings(x.s).find(y=>y.id==='p0').rank===2)second=x.rec}
  assert.equal(verifySoloRecord(second).ok,false,'2nd of 3 is not enough');
 });

@@ -1,8 +1,8 @@
 // Pure check of a submitted solo game for the Hall of Fame (no Cloudflare APIs, so Node tests can use it).
 import {replay,assertInvariants,score,targetOf,TARGETS,COLORS,LEVELS,total,standings} from '../engine/dist/index.js';
 // Hall of Fame (v6.1): single-player games with at least one expert AI among the opponents.
-// "Beating" them: 1st place in a 2- or 3-player game, top three in a 4-player game.
-export const hallLimit=n=>n===4?3:1;
+// "Beating" them: 1st place, whatever the number of players (v6.3; a top-three finish with 4 players counted before).
+export const hallLimit=n=>1;
 import {cleanAction,clip,LEVELS as AI_LEVELS} from './protocol.js';
 const MAX_MS=6*3600*1000;
 export function verifySoloRecord(rec){
@@ -25,6 +25,6 @@ export function verifySoloRecord(rec){
  const seat=Number.isInteger(rec.seat)?rec.seat:0;if(seat<0||seat>=n)return no('자리가 맞지 않습니다.');
  let s;try{s=replay(s0,moves.map(m=>({p:Number(m?.p),a:cleanAction(m?.a)})))}catch{return no('규칙에 맞지 않는 수가 있습니다.')}
  const me=s.players[seat],st=standings(s),mine=st.find(x=>x.id===me.id);
- if(s.phase!=='finished'||!mine||mine.resigned||mine.rank>hallLimit(n))return no(n===4?'3위 안에 든 판이 아닙니다.':'1위를 한 판이 아닙니다.');
+ if(s.phase!=='finished'||!mine||mine.resigned||mine.rank>hallLimit(n))return no('1위를 한 판이 아닙니다.');
  return {ok:true,entry:{name,mode:'solo',ais:rec.levels.join(','),players:n,target:targetOf(s),score:score(me),rank:mine.rank,rounds:s.round,ms:Math.max(0,Math.min(MAX_MS,Math.round(Number(rec.ms)||0))),shared:st.filter(x=>x.rank===mine.rank).length>1}};
 }
