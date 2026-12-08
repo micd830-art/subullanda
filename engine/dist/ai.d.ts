@@ -28,15 +28,15 @@ export declare const PROFILE: {
         readonly eps: 0.5;
     };
     readonly hard: {
-        readonly b0: -2.5;
-        readonly temp: 6;
+        readonly b0: -2;
+        readonly temp: 3;
         readonly buy: 0;
-        readonly top: 6;
-        readonly eps: 0.1;
+        readonly top: 5;
+        readonly eps: 0.03;
     };
     readonly expert: {
-        readonly b0: -0.8;
-        readonly temp: 3;
+        readonly b0: -0.5;
+        readonly temp: 2;
         readonly buy: 0;
         readonly top: 4;
         readonly eps: 0;

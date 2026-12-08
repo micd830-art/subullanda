@@ -12,8 +12,9 @@ export interface AIOptions {random?:()=>number; samples?:number; horizon?:number
 // v6.0 third pass: the former 'normal' is now 'hard', the former 'hard' is now 'expert'; easy and normal are new, much gentler levels.
 // v6.0 fourth pass: easy, normal and hard lowered a lot (wider confusion, some aimless moves); expert unchanged.
 // v6.0 fifth pass: normal lowered again to sit just above the old easy (half of its moves aimless, wide confusion).
+// v6.2: hard raised moderately (fewer slips and aimless moves, blocks more often), expert raised slightly (more blocking, less noise).
 // top = how many of the best moves can be confused; eps = chance of an aimless move (any legal move).
-export const PROFILE={easy:{b0:-5,temp:0,buy:.45,top:0,eps:0},normal:{b0:-4.5,temp:16,buy:0,top:12,eps:.5},hard:{b0:-2.5,temp:6,buy:0,top:6,eps:.1},expert:{b0:-.8,temp:3,buy:0,top:4,eps:0}} as const;
+export const PROFILE={easy:{b0:-5,temp:0,buy:.45,top:0,eps:0},normal:{b0:-4.5,temp:16,buy:0,top:12,eps:.5},hard:{b0:-2,temp:3,buy:0,top:5,eps:.03},expert:{b0:-.5,temp:2,buy:0,top:4,eps:0}} as const;
 const BLOCK_SLOPE=1.2;
 const sig=(x:number)=>1/(1+Math.exp(-x));
 type Profile={b0:number;temp:number;top:number;eps:number;rng:()=>number};
