@@ -598,10 +598,6 @@ html[data-fold] body[data-online][data-screen="game"] main.board{padding-bottom:
 /* larger chips sit on a paper strip, so the smaller printed costs underneath do not peek out between them */
 html:not([data-ui="m"]) .cost-chips{padding:max(1px,1cqw);border-radius:999px;background:rgba(251,245,232,.94);box-shadow:0 1px 2px rgba(30,20,10,.25)}
 html:not([data-ui="m"]) .req-chips{padding:max(1px,1cqw);border-radius:4px;background:rgba(251,245,232,.94);box-shadow:0 1px 2px rgba(30,20,10,.25)}
-/* Hall of Fame: rename one's own entry */
-.hall-rename-btn{padding:1px 8px!important;font-size:12px;border-radius:10px}
-.hall-rename{display:flex;gap:6px;width:100%}.hall-rename input{flex:1;min-width:0;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-hi,#fff);color:var(--ink);font:inherit}
-.hall-rename button{padding:5px 10px}
 /* nearly square open foldables (Pixel Fold, either way up): the bank in two columns, so it never sets the market's height */
 @media(min-width:701px) and (min-aspect-ratio:5/6) and (max-aspect-ratio:6/5){
  html[data-fold] .bank{display:grid;grid-template-columns:repeat(2,auto);grid-auto-flow:row;align-content:space-evenly;justify-content:center;column-gap:4px;row-gap:2px}

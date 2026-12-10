@@ -2,11 +2,9 @@
 // small SQLite table, so a record made on any phone is seen by everyone. The browser sends the whole game by itself when
 // the game ends; it is replayed move by move here, and a game that breaks any rule, or that the player did not place high
 // enough in, is refused. Online rooms (multiplayer) are not recorded since v6.1; their earlier entries stay in the list.
-// The same game is stored once (a retry after a lost answer gets the first entry back). Each entry has a secret token,
-// kept by the browser that sent it, which lets that browser change the name later.
+// The same game is stored once (a retry after a lost answer gets the first entry back). Names cannot be changed later.
 import {DurableObject} from 'cloudflare:workers';
 import {verifySoloRecord} from './hallcheck.js';
-import {clip} from './protocol.js';
 const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 // At most 25 people. Order: place in the game (1st before 2nd before 3rd), then more expert AIs, then more AIs (players),
 // then fewer rounds, then whoever got in first. When a new record comes in, everything past 25th leaves the hall.
@@ -18,7 +16,7 @@ const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).j
 export class Hall extends DurableObject{
  constructor(ctx,env){super(ctx,env);ctx.blockConcurrencyWhile(async()=>{const sql=ctx.storage.sql;
   sql.exec('CREATE TABLE IF NOT EXISTS hall (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, mode TEXT NOT NULL, players INTEGER NOT NULL, target INTEGER NOT NULL, score INTEGER NOT NULL, rank INTEGER NOT NULL DEFAULT 1, rounds INTEGER NOT NULL, ms INTEGER NOT NULL, shared INTEGER NOT NULL, at INTEGER NOT NULL)');
-  // v6.1 columns: which AIs were at the table ('expert,normal,normal'), the rename token, and a hash of the game
+  // v6.1 columns: which AIs were at the table ('expert,normal,normal'), a token column (unused since v6.3.7), and a hash of the game
   const cols=sql.exec('PRAGMA table_info(hall)').toArray().map(c=>c.name);
   for(const [c,t] of [['ais',"TEXT NOT NULL DEFAULT ''"],['token',"TEXT NOT NULL DEFAULT ''"],['game',"TEXT NOT NULL DEFAULT ''"]])if(!cols.includes(c))sql.exec(`ALTER TABLE hall ADD COLUMN ${c} ${t}`);
   sql.exec("CREATE INDEX IF NOT EXISTS hall_game ON hall(game)");
@@ -36,13 +34,10 @@ export class Hall extends DurableObject{
   let body;try{body=await req.json()}catch{return json({error:'요청 형식이 올바르지 않습니다.'},400)}
   if(url.pathname==='/submit'){
    const game=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([body?.start??null,body?.moves??null]))));
-   const old=sql.exec('SELECT id,token,at FROM hall WHERE game=? LIMIT 1',game).toArray()[0];if(old)return json({ok:true,id:old.id,at:old.at,token:old.token,again:true});
+   const old=sql.exec('SELECT id,at FROM hall WHERE game=? LIMIT 1',game).toArray()[0];if(old)return json({ok:true,id:old.id,at:old.at,again:true});
    const r=verifySoloRecord(body);if(!r.ok)return json({error:r.error},422);
-   const token=crypto.randomUUID(),{id,at,kept}=this.add(r.entry,token,game);
-   return json({ok:true,id,at,token,kept,entry:r.entry})}
-  if(url.pathname==='/rename'){const id=Number(body?.id),token=String(body?.token??''),name=clip(body?.name,12);
-   if(!Number.isInteger(id)||!token)return json({error:'요청 형식이 올바르지 않습니다.'},400);if(!name)return json({error:'이름을 입력하세요.'},400);
-   const n=sql.exec('UPDATE hall SET name=? WHERE id=? AND token=?',name,id,token).rowsWritten;return n?json({ok:true,id,name}):json({error:'이 기기에서 올린 기록이 아닙니다.'},403)}
+   const {id,at,kept}=this.add(r.entry,'',game);
+   return json({ok:true,id,at,kept,entry:r.entry})}
   return json({error:'not found'},404);
  }
 }
